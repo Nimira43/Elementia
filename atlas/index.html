@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The World of Kaldor</title>
+    <meta
+      name="claude:search"
+      content="An interactive fantasy world map and chronicle of Kaldor, a two-continent realm of human kingdoms, elves, dwarves and the monstrous hosts of Malakor's fire-mage lord. Pan and zoom the painted map, click any place or race for its gazetteer entry, read the five-age chronicle with linked place names, search locations, and switch on edit mode to drag, rename and export labels. Like a Tolkien-style atlas or an RPG world map."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Kaldor<small>an atlas of the known world</small></h1>
+      <div class="tools">
+        <div class="search">
+          <input
+            id="q"
+            type="search"
+            placeholder="Find a place…"
+            autocomplete="off"
+            aria-label="Find a place"
+          />
+          <div id="hits" role="listbox"></div>
+        </div>
+        <button class="tg" id="tLabels" aria-pressed="true">Labels</button>
+        <button class="tg" id="tTowns" aria-pressed="true">Towns</button>
+        <button
+          class="tg"
+          id="tOrig"
+          aria-pressed="false"
+          title="Show original painting with its garbled lettering"
+        >
+          Original
+        </button>
+        <button class="tg edit" id="tEdit" aria-pressed="false">
+          Edit labels
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div
+        id="vp"
+        aria-label="Map of Kaldor. Drag to pan, scroll or pinch to zoom."
+      >
+        <div id="stage">
+          <img
+            id="base"
+            src="kaldor-map.jpg"
+            alt="Painted map of Kaldor"
+            draggable="false"
+          />
+          <img id="orig" src="kaldor-original.jpg" alt="" draggable="false" />
+          <div id="labels"></div>
+        </div>
+        <div id="editbar">
+          <span
+            >Drag to move · double-click to rename · changes stay in this
+            browser</span
+          ><button id="eAdd">Add town</button><button id="eUndo">Undo</button
+          ><button id="eExport">Export JSON</button
+          ><button id="eImport">Import</button
+          ><button id="eReset">Reset all</button>
+        </div>
+        <div class="zb">
+          <button id="zIn" aria-label="Zoom in">+</button
+          ><button id="zOut" aria-label="Zoom out">−</button
+          ><button id="zFit" class="fit" aria-label="Fit whole map">FIT</button>
+        </div>
+        <div id="coord">x 0 · y 0</div>
+      </div>
+
+      <aside id="panel">
+        <nav class="tabs">
+          <button id="tbAtlas" class="on">Atlas</button
+          ><button id="tbChron">Chronicle</button>
+        </nav>
+        <div id="pb" aria-live="polite"></div>
+      </aside>
+    </main>
+
+    <dialog id="dlg">
+      <h3 id="dlgT">Export</h3>
+      <p id="dlgP" style="margin: 0 0 8px; font-size: 14px"></p>
+      <textarea id="dlgX" spellcheck="false"></textarea>
+      <div class="row">
+        <span
+          id="dlgMsg"
+          style="margin-right: auto; align-self: center; font-size: 14px"
+        ></span
+        ><button id="dlgCopy">Copy</button><button id="dlgOk">Apply</button
+        ><button id="dlgClose">Close</button>
+      </div>
+    </dialog>
+  </body>
+</html>
