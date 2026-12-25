@@ -1,20 +1,32 @@
 import { TILE } from '../engine/tiles.js'
 import { loadMap } from '../engine/map.js'
-import { follow, drawMap } from '../engine/camera.js'
+import { follow, drawMap, drawRoofs } from '../engine/camera.js'
+import { ICON_TILES } from '../engine/icons.js'
 import { createRepeater as createKeyRepeater } from '../engine/input.js'
 import { createDialog, text, panel, bar, GOLD, DIM } from '../engine/ui.js'
 import { saveGame } from '../engine/save.js'
 import { MAPS } from '../data/maps.js'
 import { PARTY } from '../data/party.js'
-import { partyMembers } from '../state.js'
+import {
+  partyMembers,
+  addItem,
+  removeItem,
+  bagWeight,
+  carryLimit,
+  herbHeal,
+} from '../state.js'
+import { ITEMS } from '../data/items.js'
+import { CONFIG } from '../config.js'
 import { battleScene } from './battle.js'
 import { titleScene } from './title.js'
 
 const SPEED = 6.5 // tiles per second
-const ZOOM = 0.5 // the overworld is drawn at half size so you can see more of it
-const HERB_HEAL = 8 // HP each herb gives every party member
+// The world map is drawn at half size so you can see more of it; towns are
+// drawn full size, like battles
+const ZOOM = { world: 0.5, town: 1 }
 const INCOMING_TIME = 1.6 // seconds the "Battle incoming" warning shows
 
+// Placeholder opening until the forge and the Tves scene are built
 const INTRO = [
   {
     speaker: 'Reuel',
@@ -26,7 +38,7 @@ const INTRO = [
   },
   { speaker: 'Tves', text: 'Then stop talking, dwarf, and start walking.' },
   {
-    text: 'Eleanor, Kelvin and Tves leave Port Halcyon by the west gate. Arrow keys to walk; Esc for the menu. Look out for healing herbs off the road.',
+    text: 'Eleanor, Kelvin and Tves stand outside Port Halcyon’s west gate. Arrow keys to walk; walk into people to talk; Esc for the menu. Look out for healing herbs off the road.',
   },
 ]
 
@@ -72,7 +84,9 @@ export function exploreScene(game, params = {}) {
   const { W, H, input } = game
   const st = game.state
   st.picked ||= {}
+  st.bag ||= {}
   const map = loadMap(MAPS[st.map])
+  const zoom = ZOOM[map.kind] ?? 0.5
   const dialog = createDialog(game)
   const repeat = createKeyRepeater(input)
 
@@ -91,6 +105,10 @@ export function exploreScene(game, params = {}) {
   let fade = { t: 0.4, dir: -1, then: null } // fades in on arrival
   let menu = null
   let incoming = null // { t, enc } while the battle warning shows
+  let bag = null // the Bag screen: { sel, who, note } (who = choosing a person)
+  let stepsSinceBattle = 0
+  const roofAlpha = new Map() // roof group → how solid it is right now
+  const facing = new Map(map.npcs.map((p) => [p.id, !!p.flip]))
 
   if (params.intro) dialog.show(INTRO)
 
@@ -98,10 +116,74 @@ export function exploreScene(game, params = {}) {
     toast = { text: msg, t }
   }
 
+  // ---- Moving between maps --------------------------------------------------
+  // Fades out, moves the party, saves, and opens the new map
+  function travel(mapId, x, y, toast) {
+    if (!MAPS[mapId]) {
+      say('That place hasn’t been built yet.')
+      return false
+    }
+    fade = {
+      t: 0,
+      dir: 1,
+      then() {
+        st.map = mapId
+        st.x = x
+        st.y = y
+        saveGame(st) // autosave whenever the party changes map
+        game.scenes.set(exploreScene, { toast })
+      },
+    }
+    return true
+  }
+
+  const townAt = (x, y) =>
+    map.towns.find(
+      (t) =>
+        x >= t.x && y >= t.y && x < t.x + ICON_TILES && y < t.y + ICON_TILES,
+    )
+
+  function enterTown(town) {
+    const dest = MAPS[town.map]
+    if (!dest) return say(`${town.name} hasn’t been built yet.`)
+    const at = dest.entrances?.find((e) => e.id === town.entry) || dest.spawn
+    travel(town.map, at.x, at.y, dest.name)
+  }
+
+  // An exit on a town map: back to the world map beside the town's icon,
+  // or to a named entrance on another map
+  function useExit(exit) {
+    const to = exit.to
+    const dest = MAPS[to.map]
+    if (!dest) return say('That place hasn’t been built yet.')
+    let at = dest.spawn
+    if (to.town) {
+      const t = dest.towns?.find((tt) => tt.id === to.town)
+      if (t) at = t.exitAt
+    } else if (to.at) {
+      at = dest.entrances?.find((e) => e.id === to.at) || at
+    }
+    travel(to.map, at.x, at.y, dest.kind === 'town' ? dest.name : null)
+  }
+
+  function talkTo(person) {
+    // People turn to face you
+    facing.set(person.id, person.x > hero.x)
+    const lines = person.lines?.length
+      ? person.lines
+      : [{ speaker: person.name, text: '…' }]
+    dialog.show(lines)
+  }
+
   function step(dx, dy) {
     if (dx) hero.flip = dx < 0
     const nx = hero.x + dx
     const ny = hero.y + dy
+    const person = map.personAt(nx, ny)
+    if (person) {
+      talkTo(person)
+      return false
+    }
     if (map.solid(nx, ny)) return false
     hero.from = { x: hero.x, y: hero.y }
     hero.x = nx
@@ -110,23 +192,44 @@ export function exploreScene(game, params = {}) {
     return true
   }
 
-  function pickHerb(p) {
-    const members = st.party
-    const hurt = members.filter((m) => m.hp > 0 && m.hp < PARTY[m.id].maxHp)
-    if (!hurt.length) {
-      say('Healing herbs. Everyone’s fine — leave them for later.')
+  function pickUp(p) {
+    if (!addItem(st, p.kind)) {
+      say(`Too heavy — the bag is full (${bagWeight(st)} / ${carryLimit(st)}).`)
       return
     }
-    for (const m of hurt) m.hp = Math.min(PARTY[m.id].maxHp, m.hp + HERB_HEAL)
     st.picked[p.id] = true
-    say(`Healing herbs! The party recovers ${HERB_HEAL} HP.`)
+    say(
+      `Picked up a ${ITEMS[p.kind].name.toLowerCase()}. (${st.bag[p.kind]} in the bag)`,
+    )
+  }
+
+  // A random battle, if they're switched on and the dice say so
+  function rollRandomBattle() {
+    const table = map.random
+    if (!CONFIG.randomEncounters || !table) return false
+    if (table.safe?.includes(map.at(hero.x, hero.y))) return false
+    if (stepsSinceBattle < (table.minSteps ?? 8)) return false
+    if (Math.random() >= table.chance) return false
+    const group = table.groups[Math.floor(Math.random() * table.groups.length)]
+    incoming = {
+      t: 0,
+      enc: {
+        id: 'random',
+        random: true,
+        centre: { x: hero.x, y: hero.y },
+        enemies: group,
+        intro: [],
+      },
+    }
+    return true
   }
 
   function arrived() {
     st.x = hero.x
     st.y = hero.y
+    stepsSinceBattle++
     for (const p of map.pickups) {
-      if (!st.picked[p.id] && p.x === hero.x && p.y === hero.y) pickHerb(p)
+      if (!st.picked[p.id] && p.x === hero.x && p.y === hero.y) pickUp(p)
     }
     for (const enc of map.encounters) {
       if (!st.cleared[enc.id] && inRect(hero.x, hero.y, enc.trigger)) {
@@ -134,16 +237,27 @@ export function exploreScene(game, params = {}) {
         return
       }
     }
+    const town = townAt(hero.x, hero.y)
+    if (town) return enterTown(town)
     for (const exit of map.exits) {
       if (inRect(hero.x, hero.y, exit)) {
+        if (exit.to) return useExit(exit)
         dialog.show(exit.message, () => step(1, 0))
         return
       }
     }
+    rollRandomBattle()
   }
 
   const MENU = [
     { label: 'Resume', go: () => (menu = null) },
+    {
+      label: 'Bag',
+      go() {
+        menu = null
+        bag = { sel: 0, who: null, note: '' }
+      },
+    },
     {
       label: 'Save game',
       go() {
@@ -160,6 +274,99 @@ export function exploreScene(game, params = {}) {
       menu.sel = (menu.sel + dir[1] + MENU.length) % MENU.length
     if (input.cancel()) menu = null
     else if (input.confirm()) MENU[menu.sel].go()
+  }
+
+  // ---- The Bag screen ------------------------------------------------------
+  const bagItems = () => Object.keys(st.bag).filter((id) => st.bag[id] > 0)
+
+  function updateBag(dt) {
+    const dir = repeat(dt)
+    const items = bagItems()
+    if (bag.who === null) {
+      if (dir && dir[1] && items.length)
+        bag.sel = (bag.sel + dir[1] + items.length) % items.length
+      if (input.cancel()) bag = null
+      else if (input.confirm() && items.length) {
+        bag.who = 0
+        bag.note = 'Who should have it?'
+      }
+      return
+    }
+    const n = st.party.length
+    if (dir && dir[1]) bag.who = (bag.who + dir[1] + n) % n
+    if (input.cancel()) {
+      bag.who = null
+      bag.note = ''
+    } else if (input.confirm()) {
+      const id = items[bag.sel]
+      const rec = st.party[bag.who]
+      const max = PARTY[rec.id].maxHp
+      if (rec.hp >= max) {
+        bag.note = `${PARTY[rec.id].name} is already at full health.`
+        return
+      }
+      const before = rec.hp
+      rec.hp = Math.min(max, rec.hp + herbHeal(max))
+      removeItem(st, id)
+      bag.note = `${PARTY[rec.id].name} recovers ${rec.hp - before} HP.`
+      if (!st.bag[id]) {
+        bag.who = null
+        bag.sel = 0
+      }
+    }
+  }
+
+  function drawBag(ctx) {
+    const x = W / 2 - 170
+    const y = 50
+    panel(ctx, x, y, 340, 230)
+    text(ctx, 'Bag', x + 14, y + 10, { size: 13, color: GOLD, weight: 'bold' })
+    text(
+      ctx,
+      `Carrying ${bagWeight(st)} / ${carryLimit(st)}`,
+      x + 326,
+      y + 13,
+      {
+        size: 10,
+        align: 'right',
+        color: DIM,
+      },
+    )
+    const items = bagItems()
+    if (!items.length)
+      text(ctx, 'The bag is empty.', x + 14, y + 40, { size: 10, color: DIM })
+    items.forEach((id, i) => {
+      const on = i === bag.sel
+      const it = ITEMS[id]
+      const yy = y + 38 + i * 16
+      text(ctx, `${on ? '▶ ' : '  '}${it.name} ×${st.bag[id]}`, x + 14, yy, {
+        size: 10,
+        color: on ? GOLD : undefined,
+      })
+      const w = Math.round(it.weight * st.bag[id] * 100) / 100
+      text(ctx, `${w}`, x + 326, yy, { size: 10, align: 'right', color: DIM })
+    })
+    if (items.length)
+      text(ctx, ITEMS[items[bag.sel]].desc, x + 14, y + 120, {
+        size: 9,
+        color: DIM,
+      })
+    if (bag.who !== null) {
+      partyMembers(st).forEach((m, i) => {
+        const on = i === bag.who
+        const yy = y + 142 + i * 16
+        text(ctx, `${on ? '▶ ' : '  '}${m.name}`, x + 14, yy, {
+          size: 10,
+          color: on ? GOLD : undefined,
+        })
+        bar(ctx, x + 110, yy + 3, 120, 7, m.hp / m.maxHp, '#6fc26a')
+        text(ctx, `${m.hp}/${m.maxHp}`, x + 240, yy, { size: 9, color: DIM })
+      })
+    }
+    text(ctx, bag.note, x + 14, y + 196, { size: 9, color: GOLD })
+    const help =
+      bag.who === null ? 'Enter: use   Esc: close' : 'Enter: give   Esc: back'
+    text(ctx, help, x + 14, y + 212, { size: 9, color: DIM })
   }
 
   function drawIncoming(ctx) {
@@ -189,6 +396,14 @@ export function exploreScene(game, params = {}) {
   return {
     update(dt) {
       time += dt
+      // Roofs fade out while the hero is underneath them
+      const under = map.roofGroup(hero.x, hero.y)
+      for (let g = 0; g < map.roofCount; g++) {
+        const want = g === under ? 0 : 1
+        const now = roofAlpha.get(g) ?? want
+        const change = Math.min(Math.abs(want - now), dt * 5)
+        roofAlpha.set(g, now + Math.sign(want - now) * change)
+      }
       if (toast && (toast.t -= dt) <= 0) toast = null
       if (fade.dir) {
         fade.t += fade.dir * dt * 2.5
@@ -213,6 +428,7 @@ export function exploreScene(game, params = {}) {
       }
       if (dialog.active) return dialog.update(dt)
       if (menu) return updateMenu(dt)
+      if (bag) return updateBag(dt)
       if (fade.dir > 0) return
 
       if (moveT < 1) {
@@ -224,16 +440,18 @@ export function exploreScene(game, params = {}) {
         menu = { sel: 0 }
         return
       }
-      if (input.down('ArrowLeft', 'a')) step(-1, 0)
-      else if (input.down('ArrowRight', 'd')) step(1, 0)
-      else if (input.down('ArrowUp', 'w')) step(0, -1)
-      else if (input.down('ArrowDown', 's')) step(0, 1)
+      // Held keys keep walking; a quick tap still takes one step
+      const key = (...k) => input.down(...k) || input.pressed(...k)
+      if (key('ArrowLeft', 'a')) step(-1, 0)
+      else if (key('ArrowRight', 'd')) step(1, 0)
+      else if (key('ArrowUp', 'w')) step(0, -1)
+      else if (key('ArrowDown', 's')) step(0, 1)
     },
 
     draw(ctx) {
-      // ---- The world, drawn at half size --------------------------------
-      const VW = W / ZOOM
-      const VH = H / ZOOM
+      // ---- The map, at this map's zoom -----------------------------------
+      const VW = W / zoom
+      const VH = H / zoom
       const px = (hero.from.x + (hero.x - hero.from.x) * moveT) * TILE
       const py = (hero.from.y + (hero.y - hero.from.y) * moveT) * TILE
       const cam = follow(map, px + TILE / 2, py + TILE / 2, VW, VH)
@@ -244,8 +462,21 @@ export function exploreScene(game, params = {}) {
       }
 
       ctx.save()
-      ctx.scale(ZOOM, ZOOM)
+      ctx.scale(zoom, zoom)
+      if (map.width * TILE < VW || map.height * TILE < VH) {
+        ctx.fillStyle = '#0d0b09'
+        ctx.fillRect(0, 0, VW, VH)
+      }
       drawMap(ctx, game.tiles, map, cam, VW, VH, time)
+
+      for (const t of map.towns) {
+        game.icons.draw(
+          ctx,
+          t.icon || 'town',
+          t.x * TILE - cam.x,
+          t.y * TILE - cam.y,
+        )
+      }
 
       for (const [i, p] of map.pickups.entries()) {
         if (st.picked[p.id]) continue
@@ -255,15 +486,30 @@ export function exploreScene(game, params = {}) {
           drawHerb(ctx, x, y, time, i)
       }
 
+      // People and the hero, back to front so nearer ones overlap
       const walking = moveT < 1
       const bob = walking ? Math.abs(Math.sin(moveT * Math.PI)) * 3 : 0
-      ctx.fillStyle = 'rgba(0,0,0,0.3)'
-      ctx.beginPath()
-      ctx.ellipse(px - cam.x + 16, py - cam.y + 29, 9, 3, 0, 0, Math.PI * 2)
-      ctx.fill()
-      game.sprites.draw(ctx, hero.sprite, px - cam.x, py - cam.y - bob, {
-        flip: hero.flip,
-      })
+      const figures = map.npcs.map((p) => ({
+        sprite: p.sprite,
+        x: p.x * TILE,
+        y: p.y * TILE,
+        flip: facing.get(p.id),
+        bob: 0,
+      }))
+      figures.push({ sprite: hero.sprite, x: px, y: py, flip: hero.flip, bob })
+      figures.sort((a, b) => a.y - b.y)
+      for (const f of figures) {
+        const x = f.x - cam.x
+        const y = f.y - cam.y
+        if (x < -TILE || y < -TILE || x > VW || y > VH) continue
+        ctx.fillStyle = 'rgba(0,0,0,0.3)'
+        ctx.beginPath()
+        ctx.ellipse(x + 16, y + 29, 9, 3, 0, 0, Math.PI * 2)
+        ctx.fill()
+        game.sprites.draw(ctx, f.sprite, x, y - f.bob, { flip: f.flip })
+      }
+
+      drawRoofs(ctx, game.tiles, map, cam, VW, VH, (g) => roofAlpha.get(g) ?? 1)
       ctx.restore()
 
       // ---- On-screen information, at full size ------------------------
@@ -277,7 +523,7 @@ export function exploreScene(game, params = {}) {
       })
       text(ctx, 'Esc: menu', 10, H - 16, { size: 9, color: DIM })
 
-      if (toast) {
+      if (toast && !bag) {
         ctx.globalAlpha = Math.min(1, toast.t * 2)
         panel(ctx, W / 2 - 160, 34, 320, 26)
         text(ctx, toast.text, W / 2, 42, {
@@ -302,6 +548,7 @@ export function exploreScene(game, params = {}) {
         })
       }
 
+      if (bag) drawBag(ctx)
       dialog.draw(ctx)
       if (incoming) drawIncoming(ctx)
 

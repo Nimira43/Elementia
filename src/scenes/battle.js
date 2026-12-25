@@ -11,13 +11,12 @@ import {
   INK,
   DIM,
 } from '../engine/ui.js'
-import { saveGame } from '../engine/save.js'
+import { saveGame, loadGame } from '../engine/save.js'
 import { MAPS } from '../data/maps.js'
 import { ACTIONS } from '../data/party.js'
 import { ENEMIES } from '../data/enemies.js'
-import { partyMembers } from '../state.js'
+import { partyMembers, removeItem, herbHeal, newGame } from '../state.js'
 import { exploreScene } from './explore.js'
-import { titleScene } from './title.js'
 
 // The battlefield is an 18 × 9 window cut from the map around the encounter
 const GW = 18
@@ -190,6 +189,7 @@ export function battleScene(game, { encounter }) {
       if (!t.alive) return false
       if (a.kind === 'heal' ? t.team !== u.team : t.team === u.team)
         return false
+      if (a.item && t.hp >= t.maxHp) return false // don't waste herbs
       const pos = t === u ? { x: fx, y: fy } : t
       return inRange(a, { x: fx, y: fy }, pos)
     })
@@ -197,6 +197,7 @@ export function battleScene(game, { encounter }) {
 
   function usable(u, id) {
     const a = ACTIONS[id]
+    if (a.item && !st.bag[a.item]) return 'None left in the bag'
     if (a.mp && u.mp < a.mp) return 'Not enough MP'
     if (u.cd[id] > 0)
       return `Recovering: ${u.cd[id]} turn${u.cd[id] > 1 ? 's' : ''}`
@@ -252,9 +253,15 @@ export function battleScene(game, { encounter }) {
     after(0.2, () => {
       if (a.kind === 'heal') {
         const before = t.hp
-        t.hp = Math.min(t.maxHp, t.hp + healAmount(u, a))
+        const amount = a.item ? herbHeal(t.maxHp) : healAmount(u, a)
+        t.hp = Math.min(t.maxHp, t.hp + amount)
         float(t, `+${t.hp - before}`, '#7ee08a')
-        log = `${u.name} casts ${a.name}. ${t.name} recovers ${t.hp - before} HP.`
+        if (a.item) {
+          removeItem(st, a.item)
+          log = `${u.name} uses a healing herb. ${t.name} recovers ${t.hp - before} HP.`
+        } else {
+          log = `${u.name} casts ${a.name}. ${t.name} recovers ${t.hp - before} HP.`
+        }
       } else {
         const dmg = Math.max(
           1,
@@ -365,6 +372,20 @@ export function battleScene(game, { encounter }) {
           (any
             ? `${cost}${rangeLabel(a)} · ${power}. ${a.desc || ''}`
             : 'No target in range.'),
+      })
+    }
+    // Herbs from the shared bag, if there are any
+    if (st.bag.herb) {
+      const a = ACTIONS.herb
+      const any = targetsFor(u, a, u.x, u.y).length > 0
+      menu.push({
+        kind: 'act',
+        id: 'herb',
+        label: `Healing herb ×${st.bag.herb}`,
+        enabled: any,
+        note: any
+          ? `${rangeLabel(a)} · heals half of max HP. ${a.desc}`
+          : 'Nobody in reach is hurt.',
       })
     }
     menu.push({
@@ -507,7 +528,18 @@ export function battleScene(game, { encounter }) {
 
   // ---- Leaving the battle -----------------------------------------------
   function finish() {
-    if (phase === 'defeat') return game.scenes.set(titleScene)
+    // Losing reloads the last save (every map change and battle won saves)
+    if (phase === 'defeat') {
+      const saved = loadGame()
+      if (!saved) {
+        game.state = newGame()
+        return game.scenes.set(exploreScene, { intro: true })
+      }
+      game.state = { picked: {}, bag: {}, ...saved }
+      return game.scenes.set(exploreScene, {
+        toast: 'Your last save has been loaded.',
+      })
+    }
     for (const u of units.filter((v) => v.team === 'party')) {
       const rec = st.party.find((p) => p.id === u.id)
       rec.hp = u.alive
@@ -515,17 +547,21 @@ export function battleScene(game, { encounter }) {
         : Math.round(u.maxHp * 0.25)
       rec.mp = Math.min(u.maxMp, u.mp + 3)
     }
-    st.cleared[encounter.id] = true
+    // Scripted encounters happen once; random ones can come again
+    if (!encounter.random) st.cleared[encounter.id] = true
     const saved = saveGame(st)
     game.scenes.set(exploreScene, {
-      toast: saved
-        ? 'Victory! The road is clear. (Saved)'
-        : 'Victory! The road is clear.',
+      toast: saved ? 'Victory! (Saved)' : 'Victory!',
     })
   }
 
   // ---- Mouse helpers ----------------------------------------------------
-  const menuBox = (i) => ({ x: 214, y: PANEL_Y + 10 + i * 13, w: 200, h: 13 })
+  // Rows close up a little when the menu is long
+  const menuBox = (i) => {
+    const step = menu.length > 4 ? 11 : 13
+    const top = menu.length > 4 ? 5 : 10
+    return { x: 214, y: PANEL_Y + top + i * step, w: 200, h: step }
+  }
   function mouseTile() {
     const m = input.mouse
     const x = Math.floor((m.x - GX) / TILE)
@@ -793,7 +829,11 @@ export function battleScene(game, { encounter }) {
           color: phase === 'defeat' ? '#e2574c' : GOLD,
         })
         if (phase !== 'intro' && phaseT > 1) {
-          text(ctx, 'Press Enter', GX + (GW * TILE) / 2, 156, {
+          const prompt =
+            phase === 'defeat'
+              ? 'Press Enter to load your last save'
+              : 'Press Enter'
+          text(ctx, prompt, GX + (GW * TILE) / 2, 156, {
             size: 10,
             align: 'center',
             color: DIM,

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/TheFavicon.png">
+    <link rel="stylesheet" href="./src/editor/editor.css" />
+    <title>Elementia map editor</title>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="./index.html" title="Back to the game"
+        >Elementia</a
+      >
+      <span class="title">Map editor</span>
+      <select id="open-map" title="Open a map from the game"></select>
+      <button id="new-map" class="ghost">New…</button>
+      <button id="open-file" class="ghost" title="Open a .json map file">
+        Open file…
+      </button>
+      <input
+        id="file-input"
+        type="file"
+        accept=".json,application/json"
+        hidden
+      />
+      <span class="spacer"></span>
+      <button id="undo" class="ghost" title="Ctrl+Z">Undo</button>
+      <button id="redo" class="ghost" title="Ctrl+Y">Redo</button>
+      <button
+        id="download"
+        class="ghost"
+        title="Download the map as a .json file"
+      >
+        Download
+      </button>
+      <button id="save" class="primary" title="Ctrl+S">Save</button>
+    </header>
+
+    <div class="body">
+      <aside class="side">
+        <section>
+          <h3>Layer</h3>
+          <div class="seg" id="layers">
+            <button data-layer="ground" class="on">Ground</button>
+            <button data-layer="roof">Roofs</button>
+            <button data-layer="markers">Markers</button>
+          </div>
+        </section>
+        <section id="tools-section">
+          <h3>Tool</h3>
+          <div class="seg" id="tools">
+            <button data-tool="brush" class="on" title="B">Brush</button>
+            <button data-tool="fill" title="F">Fill</button>
+            <button data-tool="rect" title="R">Rectangle</button>
+            <button data-tool="pick" title="I">Pick</button>
+          </div>
+          <label class="row">
+            Brush size
+            <input
+              id="brush-size"
+              type="range"
+              min="1"
+              max="7"
+              step="1"
+              value="1"
+            />
+            <span id="brush-size-label">1</span>
+          </label>
+        </section>
+        <section id="palette"></section>
+      </aside>
+
+      <main class="stage">
+        <canvas id="map"></canvas>
+        <div class="status">
+          <span id="status-tool"></span>
+          <span class="spacer"></span>
+          <label class="toggle"
+            ><input id="show-grid" type="checkbox" checked /> Grid</label
+          >
+          <label class="toggle"
+            >Roofs
+            <select id="roof-view">
+              <option value="auto">Auto</option>
+              <option value="show">Show</option>
+              <option value="faded">Faded</option>
+              <option value="hide">Hide</option>
+            </select></label
+          >
+          <span id="status-zoom"></span>
+          <span id="status-hover"></span>
+        </div>
+      </main>
+
+      <aside class="props" id="props"></aside>
+    </div>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal-box" id="modal-box"></div>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+
+    <script type="module" src="./src/editor/editor.js"></script>
+  </body>
+</html>

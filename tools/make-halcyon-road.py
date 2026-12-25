@@ -1,3 +1,6 @@
+# Generates the first world map (the west road). Once you've edited
+# halcyon-road.json in the map editor, don't run this again: it would
+# overwrite your changes.
 import json, math, random, sys
 from collections import deque
 
@@ -37,17 +40,11 @@ for x in range(W):
         elif y >= shore[x]:
             g[y][x] = 's'
 
-# Port Halcyon's west wall, cobbled streets beyond (east edge)
-WALL = 110
+# Port Halcyon sits on the coast at the east end of the road, shown as an
+# icon. WALL is just the eastern limit for woods, lakes and the road.
+WALL = 112
 gate = road_row(WALL)
-for y in range(H):
-    if y >= shore[WALL]:
-        continue
-    for x in range(WALL + 1, W):
-        if y < shore[x]:
-            g[y][x] = 'c'
-    if y not in (gate, gate + 1):
-        g[y][WALL] = '#'
+ICON = (112, gate - 1)  # top-left of the 2 x 2 icon
 
 # Battle windows (18 x 9 around each centre) stay open ground
 BATTLES = {'bandits': 80, 'wolves': 32}
@@ -106,8 +103,14 @@ for y in range(H):
             elif p < 0.12: g[y][x] = '^'
             elif p < 0.18: g[y][x] = 'b'
 
+# Open ground round the town icon
+for y in range(gate - 4, gate + 5):
+    for x in range(106, W):
+        if g[y][x] not in '~s':
+            g[y][x] = '.'
+
 # The road, two tiles wide, drawn last so nothing sits on it
-for x in range(0, WALL + 1):
+for x in range(0, WALL):
     c = road_row(x)
     for y in (c, c + 1):
         g[y][x] = '='
@@ -118,7 +121,7 @@ for y in range(20, road_row(54)):
     g[y][54] = '='
 
 SOLID = set('~L#T^')
-spawn = {'x': 113, 'y': gate}
+spawn = {'x': 110, 'y': gate}
 
 # Make sure everything walkable is reachable from the gate
 def reachable():
@@ -160,11 +163,19 @@ data = {
     'id': 'halcyon-road',
     'name': 'The west road, outside Port Halcyon',
     'width': W, 'height': H,
-    'legend': {'.': 'grass', '=': 'road', '~': 'water', 'L': 'lake', 's': 'sand', 'c': 'cobble',
-               '#': 'wall', 'T': 'tree', '^': 'rock', 'b': 'bush'},
+    'kind': 'world',
     'rows': rows,
     'spawn': spawn,
+    'towns': [{'id': 'port-halcyon', 'name': 'Port Halcyon', 'icon': 'port',
+               'x': ICON[0], 'y': ICON[1], 'map': 'port-halcyon',
+               'exitAt': {'x': 110, 'y': gate}}],
+    'npcs': [{'id': 'reuel', 'name': 'Reuel', 'sprite': 'reuel', 'x': 111, 'y': gate - 1,
+              'lines': [{'speaker': 'Reuel', 'text': 'Go on, Eleanor. Kelvin knows the road to Durnholt better than anyone.'},
+                        {'speaker': 'Reuel', 'text': 'The forge will be here when you come home.'}]}],
     'pickups': [{'id': f'herb-{i}', 'kind': 'herb', 'x': x, 'y': y} for i, (x, y) in enumerate(herbs)],
+    # Random battles: switched off in development (see src/config.js)
+    'random': {'chance': 0.06, 'minSteps': 10, 'safe': ['road', 'cobble', 'sand'],
+               'groups': [['bandit', 'bandit', 'archer', 'wolf'], ['wolf', 'wolf', 'wolf']]},
     'encounters': [
         {'id': 'bandits', 'trigger': zone(80), 'centre': {'x': 80, 'y': road_row(80)},
          'enemies': ['bandit', 'bandit', 'archer', 'wolf'],

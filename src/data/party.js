@@ -11,6 +11,14 @@ export const ACTIONS = {
     power: 0,
     range: [1, 1],
   },
+  // Items used in battle work like actions
+  herb: {
+    name: 'Healing herb',
+    kind: 'heal',
+    item: 'herb',
+    range: [0, 1],
+    desc: 'Restores half of an ally’s health (or your own).',
+  },
   mend: {
     name: 'Mend',
     kind: 'heal',

@@ -1,0 +1,137 @@
+{
+  "id": "port-halcyon",
+  "name": "Port Halcyon",
+  "kind": "town",
+  "width": 44,
+  "height": 30,
+  "rows": [
+    "############################################",
+    "#...................cc.....................#",
+    "#...................cc.............fffffff.#",
+    "#..HHHHHHHHHH...b...cc..HHHHHHHHHH.f.....f.#",
+    "#..H________H..T....cc..H________H.fb....f.#",
+    "#..H________H.......cc..H________H.f..T..f.#",
+    "#..H________H.......cc..H________H.f....bf.#",
+    "#..H________H....T..cc..H________H.f.....f.#",
+    "#..H________H.......cc..H________H.fff.fff.#",
+    "#..HHwHHDHHwH.T.....cc..HHwHDHHwHH.........#",
+    "#.......=...........cc......=..............#",
+    "#.......=...........cc......=....b.........#",
+    "::::::::::::::::::::cc:::::::::::::::::::::#",
+    "::::::::::::::::::::cc:::::::::::::::::::::#",
+    "#...................cc.....................#",
+    "#..HHHHHHH..mcmcmcm.cc...HHHHHHH..HHHHHHH..#",
+    "#..H_____H..ccccccc.cc...H_____H..H_____H..#",
+    "#..H_____H..ccccccc.cc...H_____H..H_____H..#",
+    "#..H_____H.bcccoccc.cc.T.H_____H..H_____H..#",
+    "#..H_____H..ccccccc.cc...H_____H..H_____H..#",
+    "#..HwHDHwH..ccccccc.cc...HwHDHwH..HwHDHwH..#",
+    "#.T...=.............cc......=........=...T.#",
+    "#cccccccccccccccccccccccccccccccccccccccccc#",
+    "#cccccccccccccccccccccccccccccccccccccccccc#",
+    "#cccccccccccccccccccccccccccccccccccccccccc#",
+    "~~~~~~~~jj~~~~~~~~jj~~~~~~~~~~~jj~~~~~~~~~~~",
+    "~~~~~~~~jj~~~~~~~~jj~~~~~~~~~~~jj~~~~~~~~~~~",
+    "~~~~~~~~jj~~~~~~~~jj~~~~~~~~~~~jj~~~~~~~~~~~",
+    "~~~~~~~~jj~~~~~~~~jj~~~~~~~~~~~jj~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  ],
+  "roofRows": [
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "   RRRRRRRRRR           tttttttttt          ",
+    "   RRRRRRRRRR           tttttttttt          ",
+    "   RRRRRRRRRR           tttttttttt          ",
+    "   RRRRRRRRRR           tttttttttt          ",
+    "   RRRRRRRRRR           tttttttttt          ",
+    "   RRRRRRRRRR           tttttttttt          ",
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "   ttttttt               RRRRRRR  RRRRRRR   ",
+    "   ttttttt               RRRRRRR  RRRRRRR   ",
+    "   ttttttt               RRRRRRR  RRRRRRR   ",
+    "   ttttttt               RRRRRRR  RRRRRRR   ",
+    "   ttttttt               RRRRRRR  RRRRRRR   ",
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "                                            ",
+    "                                            "
+  ],
+  "spawn": {
+    "x": 2,
+    "y": 12
+  },
+  "entrances": [
+    {
+      "id": "gate",
+      "x": 2,
+      "y": 12
+    }
+  ],
+  "exits": [
+    {
+      "x": 0,
+      "y": 12,
+      "w": 1,
+      "h": 2,
+      "to": {
+        "map": "halcyon-road",
+        "town": "port-halcyon"
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "gate-guard",
+      "name": "Gate guard",
+      "sprite": "townsman",
+      "x": 3,
+      "y": 11,
+      "lines": [
+        {
+          "speaker": "Gate guard",
+          "text": "West road’s been bad lately. Keep your eyes on the bushes."
+        }
+      ]
+    },
+    {
+      "id": "fishwife",
+      "name": "Fishwife",
+      "sprite": "townswoman",
+      "x": 13,
+      "y": 23,
+      "lines": [
+        {
+          "speaker": "Fishwife",
+          "text": "Herring! Fresh this morning. Well, this morning’s morning."
+        }
+      ]
+    },
+    {
+      "id": "stallholder",
+      "name": "Stallholder",
+      "sprite": "townsman",
+      "x": 17,
+      "y": 16,
+      "lines": [
+        {
+          "speaker": "Stallholder",
+          "text": "Nothing for sale yet, love. Come back when there’s a shop to be had."
+        }
+      ]
+    }
+  ],
+  "pickups": [],
+  "encounters": []
+}

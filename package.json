@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "editor": "vite --open /editor.html"
   },
   "devDependencies": {
     "prettier": "^3.4.2",

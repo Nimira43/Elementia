@@ -2,18 +2,45 @@
 // Each terrain gets three variants (chosen by position) so the ground doesn't repeat.
 export const TILE = 32
 
+// Every tile: its name, whether you can walk through it, battle cover, the
+// group it sits in on the editor palette, and the single character used for
+// it in map files. Roof tiles live on their own layer above everything else.
 export const TERRAIN = {
-  grass: { name: 'Grass', solid: false },
-  road: { name: 'Road', solid: false },
-  sand: { name: 'Sand', solid: false },
-  cobble: { name: 'Cobbles', solid: false },
-  bush: { name: 'Bushes', solid: false, cover: 2 },
-  water: { name: 'Sea', solid: true },
-  lake: { name: 'Lake', solid: true },
-  tree: { name: 'Trees', solid: true },
-  rock: { name: 'Rocks', solid: true },
-  wall: { name: 'Town wall', solid: true },
+  // Ground
+  grass: { name: 'Grass', ch: '.', group: 'Ground' },
+  road: { name: 'Dirt path', ch: '=', group: 'Ground' },
+  gravel: { name: 'Gravel road', ch: ':', group: 'Ground' },
+  cobble: { name: 'Cobbles', ch: 'c', group: 'Ground' },
+  sand: { name: 'Sand', ch: 's', group: 'Ground' },
+  // Water
+  water: { name: 'Sea', ch: '~', solid: true, group: 'Water' },
+  lake: { name: 'Lake', ch: 'L', solid: true, group: 'Water' },
+  jetty: { name: 'Jetty', ch: 'j', group: 'Water' },
+  // Nature
+  tree: { name: 'Trees', ch: 'T', solid: true, group: 'Nature' },
+  rock: { name: 'Rocks', ch: '^', solid: true, group: 'Nature' },
+  bush: { name: 'Bushes', ch: 'b', cover: 2, group: 'Nature' },
+  // Buildings
+  housewall: { name: 'House wall', ch: 'H', solid: true, group: 'Buildings' },
+  window: { name: 'Window', ch: 'w', solid: true, group: 'Buildings' },
+  door: { name: 'Door', ch: 'D', group: 'Buildings' },
+  floor: { name: 'Wooden floor', ch: '_', group: 'Buildings' },
+  wall: { name: 'Town wall', ch: '#', solid: true, group: 'Buildings' },
+  // Town
+  fence: { name: 'Fence', ch: 'f', solid: true, group: 'Town' },
+  well: { name: 'Well', ch: 'o', solid: true, group: 'Town' },
+  stall: { name: 'Market stall', ch: 'm', solid: true, group: 'Town' },
+  // Roofs (roof layer)
+  roof: { name: 'Tiled roof', ch: 'R', layer: 'roof', group: 'Roofs' },
+  thatch: { name: 'Thatched roof', ch: 't', layer: 'roof', group: 'Roofs' },
 }
+
+export const PALETTE_GROUPS = ['Ground', 'Water', 'Nature', 'Buildings', 'Town']
+
+// Character → tile name, for reading map files
+export const CHAR_TO_TILE = Object.fromEntries(
+  Object.entries(TERRAIN).map(([name, t]) => [t.ch, name]),
+)
 
 const VARIANTS = 3
 
@@ -139,6 +166,125 @@ const painters = {
     px(g, 9, 17, '#c2433a')
     px(g, 20, 19, '#c2433a')
   },
+  gravel(g, r) {
+    speckle(g, r, '#9a948a', ['#8a847a', '#aaa498', '#7d776d', '#b8b2a6'], 0.6)
+    for (let i = 0; i < 5; i++) {
+      px(g, Math.floor(r() * 15) * 2, Math.floor(r() * 15) * 2, '#cfc9bc')
+    }
+  },
+  jetty(g, r, frame) {
+    painters.water(g, r, frame)
+    for (let i = 0; i < 4; i++) {
+      const x = i * 8
+      px(g, x, 0, ['#8a6238', '#7d5732', '#94693d'][i % 3], 7, 32)
+      px(g, x + 6, 0, '#5a3c1f', 1, 32)
+      px(g, x + 2, 4, '#3f2a15', 2, 2)
+      px(g, x + 2, 26, '#3f2a15', 2, 2)
+    }
+  },
+  housewall(g, r) {
+    // Timber-framed plaster over a stone footing
+    g.fillStyle = '#d9ccb0'
+    g.fillRect(0, 0, TILE, TILE)
+    for (let i = 0; i < 18; i++)
+      px(g, Math.floor(r() * 16) * 2, Math.floor(r() * 12) * 2, '#cfc1a3')
+    px(g, 0, 0, '#5a3b22', 32, 4)
+    px(g, 0, 0, '#5a3b22', 4, 24)
+    px(g, 28, 0, '#5a3b22', 4, 24)
+    px(g, 0, 22, '#5a3b22', 32, 2)
+    g.fillStyle = '#6f675c'
+    g.fillRect(0, 24, TILE, 8)
+    for (let x = 0; x < TILE; x += 8)
+      px(g, x + (r() < 0.5 ? 0 : 2), 26, '#837a6d', 6, 4)
+  },
+  window(g, r) {
+    painters.housewall(g, r)
+    px(g, 9, 6, '#3b2a1a', 14, 14)
+    px(g, 11, 8, '#9cc3d8', 10, 10)
+    px(g, 15, 8, '#3b2a1a', 2, 10)
+    px(g, 11, 12, '#3b2a1a', 10, 2)
+    px(g, 11, 8, '#c8e1ee', 4, 2)
+  },
+  door(g, r) {
+    painters.housewall(g, r)
+    px(g, 7, 2, '#3b2a1a', 18, 30)
+    px(g, 9, 4, '#7a4e2a', 14, 28)
+    px(g, 11, 4, '#8a5a31', 2, 28)
+    px(g, 17, 4, '#8a5a31', 2, 28)
+    px(g, 19, 18, '#d9b35a', 2, 2)
+  },
+  floor(g, r) {
+    g.fillStyle = '#8f6a42'
+    g.fillRect(0, 0, TILE, TILE)
+    for (let row = 0; row < 4; row++) {
+      const y = row * 8
+      px(g, 0, y, ['#9a744a', '#8a6540', '#a07a4e'][Math.floor(r() * 3)], 32, 6)
+      px(g, 0, y + 6, '#5e4228', 32, 2)
+      const joint = Math.floor(r() * 14) * 2 + 2
+      px(g, joint, y, '#6a4b2e', 2, 6)
+    }
+  },
+  fence(g, r) {
+    painters.grass(g, r)
+    px(g, 0, 12, '#8a6238', 32, 3)
+    px(g, 0, 20, '#8a6238', 32, 3)
+    px(g, 0, 15, '#5a3c1f', 32, 1)
+    for (const x of [3, 19]) {
+      px(g, x, 8, '#6f4c2a', 5, 20)
+      px(g, x, 8, '#9a7044', 5, 2)
+    }
+  },
+  well(g, r) {
+    painters.cobble(g, r)
+    blob(g, 16, 28, 13, 3, 'rgba(0,0,0,0.3)')
+    blob(g, 16, 17, 13, 12, '#77716a')
+    blob(g, 16, 16, 12, 11, '#9a948a')
+    blob(g, 16, 16, 8, 7, '#1d3a4e')
+    blob(g, 15, 15, 5, 4, '#2c5670')
+    px(g, 3, 4, '#5a3b22', 2, 22)
+    px(g, 27, 4, '#5a3b22', 2, 22)
+    px(g, 3, 4, '#6f4a2a', 26, 3)
+    px(g, 15, 7, '#cfc9bc', 2, 6)
+  },
+  stall(g, r) {
+    painters.cobble(g, r)
+    const stripes = [
+      ['#b8382e', '#efe6d2'],
+      ['#2f6b8f', '#efe6d2'],
+      ['#3f7d35', '#e8d48a'],
+    ][Math.floor(r() * 3)]
+    px(g, 2, 22, '#6f4a2a', 28, 8)
+    for (let i = 0; i < 5; i++)
+      px(g, 4 + i * 5, 22, ['#d8a038', '#8fbf4f', '#c2433a'][i % 3], 4, 3)
+    for (let i = 0; i < 8; i++) px(g, i * 4, 2, stripes[i % 2], 4, 16)
+    px(g, 0, 18, 'rgba(0,0,0,0.35)', 32, 2)
+    px(g, 2, 18, '#5a3b22', 2, 12)
+    px(g, 28, 18, '#5a3b22', 2, 12)
+  },
+  roof(g, r) {
+    g.fillStyle = '#7b2f24'
+    g.fillRect(0, 0, TILE, TILE)
+    for (let row = 0; row < 4; row++) {
+      const off = row % 2 ? 4 : 0
+      for (let col = -1; col < 4; col++) {
+        const x = col * 8 + off
+        const y = row * 8
+        px(
+          g,
+          x,
+          y,
+          ['#a5432f', '#9a3d2b', '#b04b35'][Math.floor(r() * 3)],
+          7,
+          6,
+        )
+        px(g, x, y + 4, '#82321f', 7, 2)
+      }
+    }
+  },
+  thatch(g, r) {
+    speckle(g, r, '#b8974f', ['#a8873f', '#c9a95e', '#9a7b38', '#d4b56a'], 0.7)
+    for (let y = 6; y < TILE; y += 8) px(g, 0, y, 'rgba(90,64,24,0.45)', 32, 2)
+  },
   wall(g, r) {
     g.fillStyle = '#4a443c'
     g.fillRect(0, 0, TILE, TILE)
@@ -164,7 +310,7 @@ const painters = {
 export function buildTileset() {
   const store = {}
   for (const name of Object.keys(painters)) {
-    const frames = name === 'water' || name === 'lake' ? 2 : 1
+    const frames = ['water', 'lake', 'jetty'].includes(name) ? 2 : 1
     store[name] = []
     for (let v = 0; v < VARIANTS; v++) {
       store[name][v] = []
@@ -180,6 +326,8 @@ export function buildTileset() {
   }
 
   return {
+    // The plain picture of a tile, for palettes
+    canvas: (name, variant = 0) => (store[name] || store.grass)[variant][0],
     // tx, ty pick the variant; time animates the water
     draw(ctx, name, tx, ty, x, y, time = 0) {
       const set = store[name] || store.grass

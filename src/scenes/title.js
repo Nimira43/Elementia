@@ -1,6 +1,6 @@
 import { text, GOLD, DIM, INK } from '../engine/ui.js'
 import { createRepeater } from '../engine/input.js'
-import { hasSave, loadGame } from '../engine/save.js'
+import { hasSave, loadGame, saveGame } from '../engine/save.js'
 import { loadMap } from '../engine/map.js'
 import { drawMap } from '../engine/camera.js'
 import { TILE } from '../engine/tiles.js'
@@ -21,6 +21,7 @@ export function titleScene(game) {
       enabled: true,
       go() {
         game.state = newGame()
+        saveGame(game.state) // so losing the first fight has a save to go back to
         game.scenes.set(exploreScene, { intro: true })
       },
     },
@@ -28,7 +29,7 @@ export function titleScene(game) {
       label: 'Continue',
       enabled: canContinue,
       go() {
-        game.state = { picked: {}, ...loadGame() }
+        game.state = { picked: {}, bag: {}, ...loadGame() }
         game.scenes.set(exploreScene, { toast: 'Welcome back.' })
       },
     },

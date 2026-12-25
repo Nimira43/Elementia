@@ -95,6 +95,99 @@ const SPRITES = {
       '....BBB..BBB....',
     ],
   },
+  // Reuel Tomas: the master smith. Older, broad, grey beard, leather apron.
+  reuel: {
+    palette: {
+      H: '#cfcac0',
+      S: '#d2a07a',
+      e: '#2a1a10',
+      W: '#e2ded6',
+      C: '#7a2f22',
+      A: '#5a3a22',
+      a: '#3e2816',
+      L: '#3a332b',
+      B: '#22180f',
+    },
+    rows: [
+      '.....HHHHHH.....',
+      '....HHHHHHHH....',
+      '....HSSSSSSH....',
+      '....SeSSSSeS....',
+      '....SSSSSSSS....',
+      '....SWWWWWWS....',
+      '.....WWWWWW.....',
+      '...CCCWWWWCCC...',
+      '..SCCAAAAAACCS..',
+      '..SS.AAAAAA.SS..',
+      '..SS.AaaaaA.SS..',
+      '.....AAAAAA.....',
+      '.....LL..LL.....',
+      '.....LL..LL.....',
+      '.....BB..BB.....',
+      '....BBB..BBB....',
+    ],
+  },
+  // Townsfolk, for people placed in the editor
+  townsman: {
+    palette: {
+      H: '#7a4b26',
+      S: '#e0b48e',
+      e: '#2a1a10',
+      C: '#4f6f8f',
+      c: '#3e5a75',
+      b: '#5a3a20',
+      L: '#5b5246',
+      B: '#2c2018',
+    },
+    rows: [
+      '................',
+      '.....HHHHHH.....',
+      '....HHHHHHHH....',
+      '....HSSSSSSH....',
+      '....SeSSSSeS....',
+      '.....SSSSSS.....',
+      '......SSSS......',
+      '....CCCCCCCC....',
+      '...CCCCCCCCCC...',
+      '...SCCCCCCCCS...',
+      '...S.bbbbbb.S...',
+      '.....cccccc.....',
+      '.....LL..LL.....',
+      '.....LL..LL.....',
+      '.....BB..BB.....',
+      '....BBB..BBB....',
+    ],
+  },
+  townswoman: {
+    palette: {
+      H: '#b5763a',
+      S: '#ecc6a2',
+      e: '#2a1a10',
+      K: '#e9e2d0',
+      D: '#8a3f5a',
+      d: '#6f3048',
+      A: '#d9d2c0',
+      B: '#2c2018',
+    },
+    rows: [
+      '.....KKKKKK.....',
+      '....KKHHHHKK....',
+      '....KHSSSSHK....',
+      '....HSeSSeSH....',
+      '....HSSSSSSH....',
+      '....HHSSSSHH....',
+      '......SSSS......',
+      '....DDDDDDDD....',
+      '...DDDAAAADDD...',
+      '...SDDAAAADDS...',
+      '...S.DAAAAD.S...',
+      '....DDDDDDDD....',
+      '...DDDDDDDDDD...',
+      '...ddddddddd....',
+      '.....BB..BB.....',
+      '....BBB..BBB....',
+    ],
+  },
   bandit: {
     palette: {
       K: '#7c2424',
@@ -202,6 +295,16 @@ function render(def, flip) {
   return c
 }
 
+// Sprite keys the editor offers for people
+export const PEOPLE_SPRITES = [
+  'reuel',
+  'townsman',
+  'townswoman',
+  'eleanor',
+  'kelvin',
+  'tves',
+]
+
 export function buildSprites() {
   const store = {}
   for (const [key, def] of Object.entries(SPRITES)) {
@@ -209,6 +312,8 @@ export function buildSprites() {
   }
 
   return {
+    keys: Object.keys(store),
+    canvas: (key) => store[key]?.right,
     // Draws the sprite with its feet at the bottom of a 32 × 32 box at (x, y)
     draw(ctx, key, x, y, { flip = false, scale = 2, alpha = 1 } = {}) {
       const s = store[key]

@@ -3,76 +3,65 @@
   "name": "The west road, outside Port Halcyon",
   "width": 120,
   "height": 64,
-  "legend": {
-    ".": "grass",
-    "=": "road",
-    "~": "water",
-    "L": "lake",
-    "s": "sand",
-    "c": "cobble",
-    "#": "wall",
-    "T": "tree",
-    "^": "rock",
-    "b": "bush"
-  },
+  "kind": "world",
   "rows": [
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.T^...T...T..TTTTTTTTTTTTTTTTTTTTTTTTTTT.........^^^....TTT....#ccccccccc",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTbb.TTTbbT..T...T.b.TT.bTTTTTTTTTTTTTTTTb.TTTTTTT........T.b.b....^.....T#ccccccccc",
-    "T^TTTTTTTTTTTTTTTTTTTTTTTTTTTTT.T...Tb.TbT..bTTTbbT.....^..bTTTTTTTTTTT.TTb.bbTbbb.TTb...........^b.......^b..#ccccccccc",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTb.......T..T.bT..T....T...^^..TTTTTTTb..b.TT..T.TTb.TT....T..b.......T...T.T....#ccccccccc",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...TTT........T.....b....^^bT.TTTTTTbT....bb.....T.TT.T............b..b.......b#ccccccccc",
-    "^TT^TTTTTTTTTTTTTTTTTTTTTTTTTTTTT.T.T.TTT.....T........^^^.T.TTTTT......b.b...TT.b............b.........b.....#ccccccccc",
-    "^^T^^TTTTTTTTTTTTTTTTTTTTTTTTTTTT.....b....^..........^.b....TTTTT.T.^.bssss........T....T....b......T.^Tb..T.#ccccccccc",
-    "T^T^TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...TbT...b..T..bb...^..^^.bTTT..TTT.^.LLLLs....b......T.....b...............#ccccccccc",
-    "T^^T^TTTTTTTTTTTTTTTTTTTTTTTTTTTT..b...b^^..........b...^^bbTTT..TTT^..LLLLLLL.................bb....T........#ccccccccc",
-    "^^^^TTTTTTTTTTTTTTTTTTTTTTTTTT.b..Tb..T^^^b.............b..T.^....T...sLLLLLLLs.^.b.b....T..b....sbss..ss....T#ccccccccc",
-    "TT^TTTTTTTTTTTTTTTTTTTTTTTTTTTT.b......^.............................^^LLLLLLLT........TT..^....sLLLLLLLLs....#ccccccccc",
-    "TT^^^TTTTTTTTTTTTTTTTTTTTTTTTTT.TT.T......T.b..........sss....bTT.T.....LLLLs..^......T.^....^TsLLLLLLLLLLs...#ccccccccc",
-    "^^^^TTTTTTTTTTTTTTTTTTTTTTTTTT..T..TT.......T..b^T...ssLLLs.bbTb..T.....^..sb...................LLLLLLLLLLsT.^#ccccccccc",
-    "^^TTTTTTTTTTTTTTTTTTTTTTTTTTT.Tb.TTTTb...T^...T.T..sLLLLLLLLTTTTTbb.T.^.T..........T.b....^.T..^LLLLLLLLL.....#ccccccccc",
-    "TT^^^TTTTTTTTTTTTTTTTTTTTTTT.b.T..T..b...Tb.T......LLLLLLLLLLLsTTT...b^...TbT.b..TTT..b^.b.....T.LLLLLLL......#ccccccccc",
-    "^^TT^..T.TTTTTTTTTTTTTTTTTTT.T........^...b.....TsLLLLLLLLLLLLLsTTT.T.T.^..b..bT.....b...........s..s.T.^.....#ccccccccc",
-    "T^^^.......TTTTTTTTTTTTbb.TTTTT.b.T...b.b....T...sLLLLLLLLLLLLLsTTTTTTT.TbTTTbTTTTT...T.....^...T.....T..T^...#ccccccccc",
-    "^^...b.TTssTsTsTTTTTTT..TbTTTTTT..bT...b.^..T.....LLLLLLLLLLLLLTTTTTTTTT..TTTTTTTTTTT..T..................TT..#ccccccccc",
-    ".b.b.T..sLLLLLLsTTTTTTT....bTTT....T....b.^....T..TLLLLLLLLLLLsTTTTTTTT...T.TTTTTTTTTb.^T^b........b....^^^..T#ccccccccc",
-    "..T....sLLLLLLLLsT^TT^...TT.TT.T...b.....^^^^T..bT.sLLLLLLLLLTTTTTTTTTTT..T.bbTTTTTT...........T..^^^^b.^^^.^T#ccccccccc",
-    ".T.TT.TTLLLLLLLLTTT^T^^...b....T.Tb......^^....b..Tbss=TsTsssTTTTTTTTTTTT..bTTTT..bb.............^..^..b...^.^#ccccccccc",
-    ".b.TT..sLLLLLLLLsT^^^^..b.TTTTTTTTT.TTb..^T^^......bTT=TT.TTTTTTTTTTTTTTT..TT.TTTTT.T........TT.^....^s.s..^.^#ccccccccc",
-    "T.TTTT..TLLLLLLLT^^......TTTTTTTTTTT....^^^........T.T=....TTTTTTTTTTTT.b.bTT..TTTT..........T..^b^..sLLLLLsb.#ccccccccc",
-    "b..TTTbb.TTbsss.TTT^^.TbTTTTTTTTTTTTT....^b.....b.....=.bT.bTTTTTTTTTTTTbT.b.bTTTTTTb.......T.....^^^sLLLLL...#ccccccccc",
-    "b..TTTTT.TTbTTT...^^^..TTTTTTTTTTTTTT.TTT.....T.......=.T.T.TTTTTTTTTTbTTT.bTTbTTTT......T.........T.sLLLLLs..#ccccccccc",
-    ".....TTTTTTb..T.....bT..TTTTTTTTTTTTTTTTTT........b...=....bTTTTTTTTTT.T..bT....T.b....T.....T.T....^.bbL.s...#ccccccccc",
-    "..TbTTTTTTTTTT.....^^T.TTTbTTTTTTTTTT.TTT.b..T......^.=..................Tb..T.b......b.....T.........TTs^....#ccccccccc",
-    "..b...TTTTTTT....^.bT...........b....bb.T.T...........===============......^...bbb....b........T......T....T.T#ccccccccc",
-    ".T^...TTTTTTT.T....b.T...T^.....^.T......b......===========================..........T.^.......TTT........TTTT#ccccccccc",
-    "......TTTTTTT.T..........b....bT............==========............=..===========..........T....T.......Tb..TT.#ccccccccc",
-    "===.....bTTTTTTT....TT..b....T.^..T....=========........T....T.TT.=.T......=========.......................T..#ccccccccc",
-    "=======........bTT.TTb.............=========....^...b..^^^....T.TT=.T..b..b.....=========......T..T.^^........#ccccccccc",
-    "...==========................==========..........T..b...^b...^....=............^....===========...............=ccccccccc",
-    ".......============================.........Tb.....b.....^^b.^T.^.=.......T.TT....b......======================ccccccccc",
-    "...^..T......================......^.bb.....T.^.b.^...^..^^...^...=.^T.....^..........T........===============#ccccccccc",
-    "............T..................Tb..T...b.T...b.........^^.^..b.b..=........T.T.^...bb.T......TT...............#ccccccccc",
-    ".TT.bT.......TbTTTTbTT.........................T.^.^.....b^.......=.^......Tb..T...T.........TTT..b.Tb.^T.....#ccccccccc",
-    ".....T..b....TTTTTT.TT..................^.......b......b.^.b....b.=...bT.TT.b........T..T.T.T....T.T..........#ccccccccc",
-    "....b.......b.TTTTTTTT......^.b.....b.......b...T.^.b.b..^^^....T.=.....TT.........T^bb.T.TT..TT..TTT.......T.#ccccccccc",
-    ".....^..^.T...T.TTTT.T....b.TbT........s.ss...T........^^TT^..T...=....TTTb.T..............^.TTT.TTTTT.b......#ccccccccc",
-    "..b..^b..^..bb.s.TT.sssbTb.b...T......LLLLLs^......T.^^TTTT^...b..=.....Tb...b..T^.^.^....TT.T.ss.TTTT.T......#ccccccccc",
-    "..T.b^^^.....sLLLLLLLLL.s.T..........sLLLLLLTTT..T.....TTTs^s^...T=...TbTTTTbT....^^b.T...ssLLLLLLsTT...T.^b..#ccccccccc",
-    "T...^^....b.LLLLLLLLLLLLL.........TT.sLLLLLsTT.T..TbTbTTTsLLLLLs..=...TTTTT...^^^.b.b^^...LLLLLLLLLLsTb.T.....#ccccccccc",
-    "....^..^..sLLLLLLLLLLLLLLL..T..T........TsTTTT..bT..TbTTTLLLLLLLs.=..TTTTTT......^.^^....LLLLLLLLLLLLsTTbb..Tb#ccccccccc",
-    "......^^.sLLLLLLLLLLLLLLLLL........b....TTTTTTTTTTT.TTTTsLLLLLLLLs=.bTTTTTT.......T^b....LLLLLLLLLLLLLTTT.T..T#ccccccccc",
-    ".....T...sLLLLLLLLLLLLLLLLLsb..T.......TTTTTTTTTTTTTTTTTsLLLLLLLsT=..TTTTTT.b..T.b....b..LLLLLLLLLLLLTTTTT...b#ccccccccc",
-    ".T..T..T..LLLLLLLLLLLLLLLLs.....T........TTTTTTTTTTTTTTT.TLLLLLs..=TTTTTTTT...b....bb....ssLLLLLLLLLLTTTTTT.T.#ccccccccc",
-    ".....bTb...LLLLLLLLLLLLLLLs....T..........TbTTTTTTTTTbTT..s.sssT..=..TTTTTT..b..b...Tb.b...sLLLLLLLsTTTTTTTTb.#ccccccccc",
-    "...Tb.......LLLLLLLLLLLLLs.Tb^.T^.........T...T.TT.TT..T........T.=TTTTTTTTTT....b..bT.....T.s.s.s.T.TTTTTTT.T#ccccccccc",
-    "......T...T.ssLLLLLLLLLsT..^.^.T....b...bT...T..b...T...........T.=.TT..TbT.......^....T......^TT...b.TTTTTTTT#ccccccccc",
-    "..T......b^.....sss..^......b^.....T....b.T.....b^...............b=....T.......b..............Tb...T..TTTTTTTT#ccccccccc",
-    "........^......T.TTT..T..Tb..............T.....T.^.T..T^.......b..=....T........b....b..T.........T....TTTTTTT#ccccccccc",
-    "T....^bT.......bTTbT..T.T.......^....TTsssss....^...........b.^^..=..T...........b..................b.TTT.TTTT#ccccccccc",
-    "...T...............T......b........bssssssssssss..b..b..b......TT.=....b.....b...........sssss......b.TTssssss#ccccccccc",
-    ".....T.....T.....TTT...T.TT.bbT..ssssss~~~~~sssssss^....T......T..=............T.T...sssssssssssssssssssssssssssss......",
-    "ss.......b...TT.TTT.T.........ssssss~~~~~~~~~~~~sssssssssssssssT.b=.TT......^^^..Tsssssss~~~~~ssssssssss~~~~~~ssssss....",
-    "ssss.......b.b.ssssssssssssssssss~~~~~~~~~~~~~~~~~~sssssssssssssssssT...........sssss~~~~~~~~~~~~~~~~~~~~~~~~~~~~~sssss.",
+    "TT..b.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT^...T...T..TTTTTTTTTTTT..TTTTTTTTTTTTT.........^^^....TTT..............",
+    "TT.TTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTbb.TTTTTTTTT...T.b.T^...bbTTTTTTTTTT..Tb.TTTTTTTT.......T...b....T.....T.^..........",
+    "b.bTT..TTTTTTTTTTTTTTTTTTTTTTb..Tb...T..bTTTTTT........^..TbTTTTTTTTTTT...Tbbb.TTTTTT........T...^....^b.......T........",
+    "....T.bTTTTTTTTTTTTTTTTTTTTTTTT.T..T.bT..T....TT...T....^^TbTb..TTTTb.T.T...TT.TTTTT.T.......T...T.T.......T............",
+    "..T....TTTTTTTTTTTTTTTTTTTTTTTT......T.....T.....b....b^^^TbTbTTTTT........T.T.TTTT..T....b..b.......bT..T.....T........",
+    "^.b^.TTTTTTTTTTTTTTTTTTTTTTTTTT.....Tb..T.T....b....T..^..b..bTTTT..TT..............T.........b........bTb..............",
+    "......TTTTTTTTTTTTTTTTTTTTTTT..TTbT....b..^............^.^...b..T...T^..ssss.T....b......T.^Tb..T..b.T.......T..........",
+    "b..^^TTTTTTTTTTTTTTTTTTTTTTTTT..T.TTT...^..^..b.......^T^.....T...T.b^^.LLLLs...b.................b...T...b.T..T........",
+    "^...bT.TTTTTTTTTTTTTTTTTTTTTTb.bT...T.T.^^b^T.^.....^..^T^^....b.......LLLLLLL.bb....T........T.Tb.....T......TT........",
+    "..^.^.bTTTTTTTTTTTTTTTTTTTTTTbT......b.^.^.^.........^.b^b....T.TT....sLLLLLLLsb......T..T.......s.ssb.ss.^...T.........",
+    "..^...TTTTTTTTTTTTTTTTTTTTTTTTb..................^^T........TTb.Tb.....LLLLLLL......b...b..Tb...sLLLLLLLLs...TTb........",
+    "^.....T.TTTTTTTTTTTTTTTTTTTTTTTTTT....T..........^.....sss.T.TTT..TT...^LLLLsb.......^......b..sLLLLLLLLLLs.T...........",
+    "^..^.T..TTTTTTTTTTT.T.TTTTTTTTTTTb..T.....^..b.......ssLLLs..T..b......T.^.sb...................LLLLLLLLLLs.bT..........",
+    "^.^T^..TTTTTTTTTTTT.T.T..TTTTTTTTT.TTT..........T.bsLLLLLLLLbTTTT.T..^................^........^LLLLLLLLL.b^............",
+    "...^b.TTTTTTTTTbT......bTTTTTTT...TbT.....b...b^.b.LLLLLLLLLLLsTTTTTT......TT..T..T.b............LLLLLLL................",
+    "...b...TTTT.TTT.T.T..T.TTTTTTTT..bT..............sLLLLLLLLLLLLLsTTTTTTT.^........T.......^.T.....s..s.T...T...b.........",
+    "^.^^..T.TTT.TT...b.T...TTTTTTTb.T.b..........^...sLLLLLLLLLLLLLsTTTTTTT..TTT.TTT.TTb.TT...........T..b...T..bT..........",
+    ".^.^..T.bss.sTs.TT..Tb.TTT.TTTTTT...TT..T........TLLLLLLLLLLLLLTTTTT.bb.TTTTbTTTTTTTT..................T................",
+    "...T....sLLLLLLs.T.^..T...b.T..........^^^^.......TLLLLLLLLLLLsTTTTTTTT.TTTTTTTTT.T..T.........b...b.....^^.^T..........",
+    "bT..T..sLLLLLLLLs..^.^TT..b...TT.T.^..^TT^.....T.TTsLLLLLLLLLTTTTTTTTTT.bTTTTTTTT..T.^T..........T^......^^....b........",
+    "..T..T..LLLLLLLL..^^^^b.bT...T.....bb..^T^..b.....bbss=bsTsssTTTTTTTTTTT.TTTTTTTT...b.Tb.TT...T.^^b..^.^^..^^..^........",
+    "..T.T.bsLLLLLLLLs^^TT^..TTTTTTT.....TT..^.^b.......TTT=b.TTTTTTTTTTTTTTT..TTTTTTTT..T...b.......^b.^^^s.s.^TT^..........",
+    "T.T.....TLLLLLLLb^TT^b.TTTTTTTT..................T..T.=b.TTTTTTTTbb.TTTTTT.TTTTTTTT..Tb...b......^b.^sLLLLLs^.^^........",
+    "...b.b.TTTTTsss..TTT^T.TTTTT.b.bbTTT.Tb...^^..T.......=..TTTTTTTTT.TTTTTTT.bTTT.bTTTTT...........b^^.sLLLLL^..T.........",
+    "....bbTTTTTTT.T...^^...TTTTTTTbTTTT..TT.TT.........T..=.T...TTTT.Tb.bTTTTT..T..T.TTT.T........bTT....sLLLLLs............",
+    "b..T.TTTTTTTT....bb^.T..TTTTTbTTT..TTTb....T.T....^.bb=.....TTTT.TTT.T.....b.T.T.b^T.b..b.......T...b..TLbs...T.........",
+    "^.....TTbTTTT......^...T.TbTT.TTbTbTTTTb....b.......b.=..............T....b..^...........b....^^.T.T....s.^...TT........",
+    "^....TTT.TTTT.T....^.T........^^.....Tb.b..b..........===============........T...T^.....^.T......^.......TTT..bT........",
+    "...TTTTT.Tb.b.T..T.^.Tb.................b.......===========================......bT.............T....T..................",
+    "....bT..bTTTTTT.....TT..b....T.^..T..T......==========............=..===========.......b....b.T.........................",
+    "===....TTbT.bbTT..T..b.....^...b.......=========......T.......TTT.=........=========.....b..bT..T.^^....................",
+    "=======.......T..TTb.T....^........=========............^b.....T..=.....Tb......=========..........b....................",
+    "...==========................==========.....T.^.........^^^T....T.=..T..T^.bb.......===========...............==........",
+    "..T....============================.....^.b.^...b..b...b^.....^T..=..T..........T........=======================........",
+    ".............================..........T..Tb..T.....T.b.^.^.......=..T..b.b...........T.T......===============..........",
+    ".T...^..T.........................T^.bT.......T....T..^..b........=.............T.b.b.......T...........................",
+    "....^......T^.TT.TbTbT.......T.b....^b.b^..........T..^^...^......=...................^....T.bTT..TT.....b..............",
+    ".....b.^..b...TTTTTTTT..b......T................b.....^.^.^...T.b^=...T.T.T.....^.......TT..T.TTT....T......T...........",
+    "...............TTTTTTT^...bb....b.......T.........^.T.^.^.^.......=...bbTTT..........T...T....TT..TT.T..................",
+    "...^.^^b..........TTTTT.TT..T.Tb.......sbss.........bb^.^^.^......=T...TTTT........^^........TTTTT............TT........",
+    ".b..^^T^^^.T...sTTTTsssT.T..T..bT...T.LLLLLs.......T.....b..^.....=....TTTTbTT...^^.....T.....TssTTbTT..T...............",
+    ".b.^^^^^T^...sLLLLLLLLL.s............sLLLLLLb.TTT...T..T..s^s^^...=...TTTTTT.b^^^.b.b^b...ssLLLLLLsTTTT.b...............",
+    "T.....^.^..TLLLLLLLLLLLLL........bbTTsLLLLLsT..bT..Tb..TTsLLLLLs..=TbTTTTTT......^^.....T.LLLLLLLLLLsT..Tb..............",
+    "TT..^^..^.sLLLLLLLLLLLLLLL.b..........bbbsTTTTTTTTTTTTTTTLLLLLLLs.=...bTTTT.......^.^b.b.LLLLLLLLLLLLsT...Tb.TT.........",
+    ".T...^..^sLLLLLLLLLLLLLLLLLTb...........TTTTTTTTTTTTTTTTsLLLLLLLLs=.TTTTTTTT......^b....TLLLLLLLLLLLLLT.T..Tbbb.........",
+    ".T.T.....sLLLLLLLLLLLLLLLLLs...^....b.^.TTTTTTTTTTTTTTT.sLLLLLLLs.=T.TTTTTTTTb......b.b^TLLLLLLLLLLLLTb....bTTT.........",
+    "......T...LLLLLLLLLLLLLLLLs.^.......^T..TTTTTTTTTTTTTTTT..LLLLLs..=.bbTTTTT...Tb.b...^..TssLLLLLLLLLLTbTTb.TTTTT........",
+    "........T.bLLLLLLLLLLLLLLLs.^^.........T...TTTTTTTTbTTTb..s.sss..T=.TTTTTTT.Tb....b..bT....sLLLLLLLsbTTTTTTTTTT.........",
+    "...........TLLLLLLLLLLLLLs..b^.T..b.^.T....TT..TT..bT..b..........=..TTTbbTTT....b.......^...s.sTsbT.TTTTTTTTTb.........",
+    ".b..b.^...T.ssLLLLLLLLLs...b.^^.......^.....T.T.....T....b.T......=...T....T......bT....T.......T....TTTTTTTTb.T........",
+    "b.........^..T..sss.......^..^...T.b^T..T..Tb...^^.........T.....T=T.T..T^.......b.......T......b.Tb.T.TTTTTTTT.........",
+    "................TT...^bT...........T....T.......^....TT....T......=....b.^^..b..T...........b..........TTTTTTTTT........",
+    ".T.....TT...T..bTT....T.....b......b...sssss...^b^.....b..b.......=......b.....b.................b.bb...TTTTT.TT........",
+    "T.....T.T.....TT.TTT.TTbT..T......b.ssssssssssssb^............T.T.=........b...Tb.....^..sssss.......T.bssssssTT........",
+    "TT......b.b..T.b.TT..TTT.T.......ssssss~~~~~sssssss...........T.T.=....^.b..T....T...sssssssssssssssssssssssssssss......",
+    "ss.Tb.T.....T..TTTTTT.TT......ssssss~~~~~~~~~~~~sssssssssssssss...=.........^^..TTsssssss~~~~~ssssssssss~~~~~~ssssss....",
+    "ssss..bT....T..ssssssssssssssssss~~~~~~~~~~~~~~~~~~sssssssssssssssssb^..Tb.^.^^Tsssss~~~~~~~~~~~~~~~~~~~~~~~~~~~~~sssss.",
     "~~ssssssssssssssssssssssssssss~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssss...ssssss~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssss",
     "~~~~sssssssssss~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ssssssssssss~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~s",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~sss~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
@@ -82,107 +71,162 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
   "spawn": {
-    "x": 113,
+    "x": 110,
     "y": 32
   },
+  "towns": [
+    {
+      "id": "port-halcyon",
+      "name": "Port Halcyon",
+      "icon": "port",
+      "x": 112,
+      "y": 31,
+      "map": "port-halcyon",
+      "exitAt": {
+        "x": 110,
+        "y": 32
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "reuel",
+      "name": "Reuel",
+      "sprite": "reuel",
+      "x": 111,
+      "y": 31,
+      "lines": [
+        {
+          "speaker": "Reuel",
+          "text": "Go on, Eleanor. Kelvin knows the road to Durnholt better than anyone."
+        },
+        {
+          "speaker": "Reuel",
+          "text": "The forge will be here when you come home."
+        }
+      ]
+    }
+  ],
   "pickups": [
     {
       "id": "herb-0",
       "kind": "herb",
       "x": 4,
-      "y": 35
+      "y": 54
     },
     {
       "id": "herb-1",
       "kind": "herb",
-      "x": 4,
-      "y": 52
+      "x": 7,
+      "y": 16
     },
     {
       "id": "herb-2",
       "kind": "herb",
-      "x": 14,
-      "y": 26
+      "x": 31,
+      "y": 15
     },
     {
       "id": "herb-3",
       "kind": "herb",
-      "x": 37,
-      "y": 40
+      "x": 39,
+      "y": 4
     },
     {
       "id": "herb-4",
       "kind": "herb",
-      "x": 46,
-      "y": 16
+      "x": 45,
+      "y": 38
     },
     {
       "id": "herb-5",
       "kind": "herb",
-      "x": 54,
-      "y": 3
+      "x": 50,
+      "y": 1
     },
     {
       "id": "herb-6",
       "kind": "herb",
-      "x": 56,
-      "y": 50
+      "x": 60,
+      "y": 5
     },
     {
       "id": "herb-7",
       "kind": "herb",
-      "x": 63,
-      "y": 41
+      "x": 70,
+      "y": 34
     },
     {
       "id": "herb-8",
       "kind": "herb",
-      "x": 65,
-      "y": 12
+      "x": 71,
+      "y": 15
     },
     {
       "id": "herb-9",
       "kind": "herb",
-      "x": 84,
-      "y": 40
+      "x": 77,
+      "y": 53
     },
     {
       "id": "herb-10",
       "kind": "herb",
-      "x": 85,
-      "y": 24
+      "x": 82,
+      "y": 21
     },
     {
       "id": "herb-11",
       "kind": "herb",
-      "x": 86,
-      "y": 1
+      "x": 84,
+      "y": 6
     },
     {
       "id": "herb-12",
       "kind": "herb",
-      "x": 96,
-      "y": 14
+      "x": 87,
+      "y": 44
     },
     {
       "id": "herb-13",
       "kind": "herb",
-      "x": 96,
-      "y": 51
+      "x": 99,
+      "y": 1
     },
     {
       "id": "herb-14",
       "kind": "herb",
-      "x": 98,
-      "y": 25
+      "x": 106,
+      "y": 40
     },
     {
       "id": "herb-15",
       "kind": "herb",
-      "x": 105,
-      "y": 37
+      "x": 111,
+      "y": 5
     }
   ],
+  "random": {
+    "chance": 0.06,
+    "minSteps": 10,
+    "safe": [
+      "road",
+      "cobble",
+      "sand"
+    ],
+    "groups": [
+      [
+        "bandit",
+        "bandit",
+        "archer",
+        "wolf"
+      ],
+      [
+        "wolf",
+        "wolf",
+        "wolf"
+      ]
+    ]
+  },
   "encounters": [
     {
       "id": "bandits",
