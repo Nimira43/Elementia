@@ -107,6 +107,10 @@ export function exploreScene(game, params = {}) {
   let incoming = null // { t, enc } while the battle warning shows
   let bag = null // the Bag screen: { sel, who, note } (who = choosing a person)
   let stepsSinceBattle = 0
+  // The district and building the party is in, for the name captions
+  let district = map.areaAt(st.x, st.y, 'district')
+  let place = map.areaAt(st.x, st.y, 'place')
+  let caption = null // { title, sub, t }
   const roofAlpha = new Map() // roof group → how solid it is right now
   const facing = new Map(map.npcs.map((p) => [p.id, !!p.flip]))
 
@@ -224,9 +228,24 @@ export function exploreScene(game, params = {}) {
     return true
   }
 
+  // A caption when the party walks into a new district, or through the door
+  // of a named building (leaving a building doesn't repeat the district)
+  function checkAreas() {
+    const d = map.areaAt(hero.x, hero.y, 'district')
+    const p = map.areaAt(hero.x, hero.y, 'place')
+    // Compared by name, so one place drawn as two rectangles counts as one
+    if (p && p.name !== place?.name)
+      caption = { title: p.name, sub: d?.name, t: 0 }
+    else if (d && d.name !== district?.name && !p)
+      caption = { title: d.name, t: 0 }
+    district = d
+    place = p
+  }
+
   function arrived() {
     st.x = hero.x
     st.y = hero.y
+    checkAreas()
     stepsSinceBattle++
     for (const p of map.pickups) {
       if (!st.picked[p.id] && p.x === hero.x && p.y === hero.y) pickUp(p)
@@ -396,6 +415,7 @@ export function exploreScene(game, params = {}) {
   return {
     update(dt) {
       time += dt
+      if (caption && (caption.t += dt) > 3.2) caption = null
       // Roofs fade out while the hero is underneath them
       const under = map.roofGroup(hero.x, hero.y)
       for (let g = 0; g < map.roofCount; g++) {
@@ -523,10 +543,34 @@ export function exploreScene(game, params = {}) {
       })
       text(ctx, 'Esc: menu', 10, H - 16, { size: 9, color: DIM })
 
+      if (caption) {
+        // Fades in, holds, fades out
+        const t = caption.t
+        ctx.globalAlpha = Math.min(1, t * 3, (3.2 - t) * 2)
+        const w = 300
+        ctx.fillStyle = 'rgba(10,7,4,0.6)'
+        ctx.fillRect(W / 2 - w / 2, 28, w, caption.sub ? 40 : 30)
+        text(ctx, caption.title, W / 2, 33, {
+          size: 15,
+          align: 'center',
+          color: GOLD,
+          font: 'Georgia, serif',
+          weight: 'bold',
+        })
+        if (caption.sub)
+          text(ctx, caption.sub, W / 2, 52, {
+            size: 9,
+            align: 'center',
+            color: DIM,
+          })
+        ctx.globalAlpha = 1
+      }
+
       if (toast && !bag) {
         ctx.globalAlpha = Math.min(1, toast.t * 2)
-        panel(ctx, W / 2 - 160, 34, 320, 26)
-        text(ctx, toast.text, W / 2, 42, {
+        const ty = caption ? 76 : 34 // below a caption if one is showing
+        panel(ctx, W / 2 - 160, ty, 320, 26)
+        text(ctx, toast.text, W / 2, ty + 8, {
           size: 10,
           align: 'center',
           color: GOLD,

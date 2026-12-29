@@ -37,6 +37,7 @@ In battle each character can **Move** once and **act** once per turn, in either 
 - **Town icons** on a world map (2 × 2 tiles) lead into a town. Walking out of a town's exit puts you back on the world map beside its icon.
 - **Roofs lift off:** roofs are a separate layer. While someone stands under a roof, that whole roof fades away so you can see inside. Big places (the forge, a castle) can be separate interior maps instead, linked with exits and entrances.
 - **People** stand on the map and talk when you walk into them.
+- **Named areas:** districts and buildings drawn as rectangles on the Markers layer (`areas` in the map file). Walking into a new district, or through the door of a named building, fades its name in at the top of the screen. Where areas overlap, the smallest wins.
 - **Port Halcyon** is a rough first draft (`tools/make-port-halcyon-draft.py`) for you to redesign in the editor. Don't rerun that script once you have, or it'll overwrite your version.
 
 ### The world map
@@ -64,7 +65,7 @@ Built in but **switched off** during development (`src/config.js`). Add `?random
 
 - **Layers:** Ground, Roofs, Markers (keys 1 2 3).
 - **Tools:** Brush (B, sizes 1–7 with `[` `]`), Fill (F), Rectangle (R), Pick (I, or right-click).
-- **Markers:** start point, named entrances, exits (to another map, arriving beside a town icon or at an entrance), people (name, look, what they say), healing herbs, town icons (which map they lead to, where the party comes out).
+- **Markers:** start point, named entrances, exits (to another map, arriving beside a town icon or at an entrance), people (name, look, what they say), healing herbs, town icons (which map they lead to, where the party comes out), and area names (drag a rectangle over a district or building).
 - **View:** mouse wheel zooms, middle-drag or Space-drag pans, 0 fits the map, G toggles the grid, the Roofs menu shows roofs solid, faded or hidden.
 - **Undo/redo:** Ctrl+Z, Ctrl+Y.
 - **Save** (Ctrl+S) writes `src/data/maps/<id>.json` straight into the project, and the game picks it up at once. Every map in that folder is loaded automatically: no code to touch. Without the dev server (the built version), Save downloads the file instead.
@@ -87,6 +88,8 @@ Built in but **switched off** during development (`src/config.js`). Add `?random
   "encounters": [], "random": null
 }
 ```
+
+Walls work out their own look: a house wall, window or door with the street below it shows its timber front; one with more building below it is drawn from above as a wall top (`displayTile` in `src/engine/tiles.js`). Only the three plain tiles are ever painted.
 
 Tiles: grass `.`, dirt path `=`, gravel road `:`, cobbles `c`, sand `s`, sea `~`, lake `L`, jetty `j`, trees `T`, rocks `^`, bushes `b`, house wall `H`, window `w`, door `D`, wooden floor `_`, town wall `#`, fence `f`, well `o`, market stall `m`; roofs: tiled `R`, thatched `t`.
 

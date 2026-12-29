@@ -1,4 +1,4 @@
-import { TERRAIN, CHAR_TO_TILE } from './tiles.js'
+import { TERRAIN, CHAR_TO_TILE, displayTile } from './tiles.js'
 
 // Maps are stored as JSON: rows of text, one character per tile (see the ch
 // codes in tiles.js; a map may also carry its own legend). An optional second
@@ -13,6 +13,10 @@ export function loadMap(json) {
     )
   const terrain = read(json.rows, 'grass')
   const roofs = json.roofRows ? read(json.roofRows, null) : null
+  // What each tile looks like (walls that don't face the street show their tops)
+  const looks = terrain.map((row, y) =>
+    row.map((name, x) => displayTile(name, terrain[y + 1]?.[x])),
+  )
   const width = json.width
   const height = json.height
 
@@ -36,6 +40,7 @@ export function loadMap(json) {
     width,
     height,
     terrain,
+    look: (x, y) => looks[y]?.[x] ?? at(x, y),
     roofs,
     roofAt,
     roofCount,
@@ -47,6 +52,16 @@ export function loadMap(json) {
     random: json.random || null, // random encounter table, if any
     exits: json.exits || [],
     towns: json.towns || [], // town icons on a world map
+    // Named districts and buildings. Where they overlap, the smallest wins.
+    areaAt(x, y, kind) {
+      let best = null
+      for (const a of json.areas || []) {
+        if ((a.kind || 'district') !== kind) continue
+        if (x < a.x || y < a.y || x >= a.x + a.w || y >= a.y + a.h) continue
+        if (!best || a.w * a.h < best.w * best.h) best = a
+      }
+      return best
+    },
     npcs: people,
     personAt,
     inside,

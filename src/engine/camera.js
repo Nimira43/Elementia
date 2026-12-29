@@ -29,7 +29,7 @@ export function drawMap(ctx, tiles, map, cam, W, H, time) {
     for (let x = x0; x <= x1; x++) {
       tiles.draw(
         ctx,
-        map.at(x, y),
+        map.look(x, y),
         x,
         y,
         x * TILE - cam.x,

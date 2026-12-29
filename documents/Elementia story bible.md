@@ -1,8 +1,8 @@
-# Elementia Story Bible
+# Elementia story bible
 
 ## by Nick Rabone
 
-23 December 2026
+29 December 2026
 
 ## Overview
 
@@ -50,6 +50,33 @@ Magic is known to all, hard to master and open to every race. Its power comes fr
 | Earth | The hardest to master; the creative force, with the most raw power | Halin’s secret workings |
 
 The High Elves are the protectors of magic, and mostly they keep that duty. Their academies across the world train magic users of every race; Silverveil is one of them.
+
+### Port Halcyon
+
+Eleanor’s home town is a walled port on the east coast, where the game begins. Its quarters run from the posh west gate to the working harbour in the east, with the roughest streets crammed against the north wall.
+
+| District | Where | What it is |
+| --- | --- | --- |
+| Guildgate | Northwest, by the west gate | The commercial quarter: merchants, guilds and the town’s one posh inn |
+| The Saltmarket | Centre | The market square and the streets around it |
+| Kirkgate | South of centre | The streets round the church |
+| Cotters’ End | Southwest | Workers’ cottages, thatched and packed close |
+| Anvil Quay | Northeast, on the harbour | The forge and the port’s industries, fisheries among them |
+| The Ropewalk | Southeast, on the harbour | Long warehouses along the quay |
+| The Scrapes | Along the north wall, on the dirt tracks | The dodgy streets: smugglers, thieves and the worst taverns |
+
+| Place | District | What it is |
+| --- | --- | --- |
+| Reuel’s Forge | Anvil Quay | Reuel’s shipbuilders’ forge, where Eleanor grew up |
+| The Gilded Gull | Guildgate | A very posh inn, by Port Halcyon’s standards. The gilt is mostly paint |
+| The Salt Cellar | The Scrapes | A smugglers’ headquarters behind a salt merchant’s front |
+| Hobb’s Netloft | The Scrapes | A second smugglers’ headquarters behind a net-mender’s front |
+| The Drowned Rat | The Scrapes | The roughest place in the Port, where Tves cheats at cards and the chase begins |
+| The Rookery | The Scrapes | A very unpleasant den of thieves |
+| The Tarred Hand | The Saltmarket | A rough dockers’ tavern |
+| The Crooked Anchor | Cotters’ End | A rough tavern where the workers drink their wages |
+| Tidekirk | Kirkgate | The town’s church, built in the shape of a cross |
+| The Glebe Garden | Kirkgate | The church’s walled garden, with a well and healing herbs |
 
 ## The Guardian of Magic
 
@@ -184,7 +211,7 @@ Eleanor and Kelvin set out together. Tves joins them in Port Halcyon itself, and
 | Symone | Human | Fire magic user |
 | Figgis | Goblin | Tracker, trapper and fixer; no magic |
 
-- **Tves Fleetfoot** is an orphaned Kesh of about 20, living as a vagabond in Port Halcyon, tired and wanting a purpose in life. He does not know his real family name; Fleetfoot is only what the streets call him. He is strikingly good-looking, Native American in appearance, with a heart of gold and steel. An orphan of the same city as Eleanor, he gives her a way in with the unaligned Kesh clans. His story is deliberately open-ended, kept ready for plot devices as they come up.
+- **Tves Fleetfoot** is an orphaned Kesh of about 20, living as a vagabond in Port Halcyon, tired and wanting a purpose in life. He does not know his real family name; Fleetfoot is only what the streets call him. He is strikingly good-looking, Native American in appearance, with a heart of gold and steel. He is homeless and known on the streets, but known to be trustworthy. He labours in the docks for coins, and sometimes at the forge, then spends the coins in the taverns, which is where he gets into trouble. He does not know he has Water magic until the night it saves him. An orphan of the same city as Eleanor, he gives her a way in with the unaligned Kesh clans. His story is deliberately open-ended, kept ready for plot devices as they come up.
 - **Symone** is 18 and works at her father’s mill in Saltcombe. She is tough, with raw Fire magic she treats as her “toy”. One of Halin’s spies has been snooping around, taking an interest in her, and she keeps telling him to get lost. She wants adventure and to find out what her fire really is. She is intrigued by Eleanor, and the two become instant friends. Wielding Fire, Yssalis Vard’s element, also gives her a natural tension with how others see her.
 - **Danyl** is a courier by trade and an excellent archer. He has a gift for Air magic but doesn’t know it: he thinks he’s simply a good shot who has always had luck with the wind. Discovering the truth, and that it makes him exactly what Halin’s spies are hunting, is his own small arc. When Yssalis’s men surround the party in Ashford, he kills the raiders, though a couple escape, and joins the group. He is the grounded one the others can talk to.
 - **Figgis** is quick, mischievous and good at heart: living proof that not every goblin serves the Host. Eighteen years ago he carried baby Eleanor to Reuel, so meeting her in the Murkfens, where his wandering has taken him, is a reunion only he understands. He has no magic. In battle he is the party’s tracker, trapper and fixer: he finds paths and spots ambushes, sets traps on the tactical grid, and haggles, picks locks and knows someone in every town.
@@ -207,8 +234,23 @@ The game opens in Port Halcyon with Eleanor being sent away, not with the forge 
 1. Eleanor grows up at the shipbuilders’ forge with Reuel and Kelvin.
 2. Word reaches Reuel of Halin’s new recruiters, hunting for raw magical talent.
 3. He keeps his promise and tells her everything he knows: her parents, Talena’s choice, her raw Earth power, and that Halin is a threat to her if he learns she exists.
-4. He sends her away with Kelvin, carrying the medallion. Tves joins them before they leave the city.
+4. One evening after dinner Reuel calls Eleanor over, with Kelvin already there. Strangers from the north are asking after people with magic, trouble is brewing in the south between Threndall and the Lord of Malakor, and raiders strike from the sea in the east. Reuel and Kelvin want her in Durnholt, the fortified city of the Dwarves: a dangerous road, but the least dangerous of the four, and Kelvin knows it like the back of his hand and has contacts there. She leaves with Kelvin that same night, carrying the medallion. Reuel cannot leave his forge and workers, so he stays and covers for them: Eleanor is a skilled metalworker, and Kelvin has taken her to Durnholt to learn in a Dwarven forge. After an emotional farewell, they go. Tves joins them before they leave the city (see How Tves joins).
 5. Reuel survives and the forge stands, so Eleanor has a home to return to.
+
+### How Tves joins
+
+Tves meets Eleanor and Kelvin by accident, on their way out of Port Halcyon that same night, and the first sign of his Water magic is one he doesn’t understand himself.
+
+1. Kelvin and Eleanor see a young man running through the streets: Tves, with a group of men after him. He has been cheating at cards.
+2. They recognise him. Tves has done the odd bit of labouring for the forge.
+3. Tves trips in the road and the men surround him. One of them: “Think you can outsmart us, Tves? You cheating scum! We’ll take our coin back and give you a kicking in return.”
+4. All of a sudden the men are drenched in water. Everyone is amazed.
+5. Before the men can regroup, Kelvin grabs Tves and, with Eleanor, they escape.
+6. Just before they leave the Port, Kelvin grabs Tves: “That was your doing?” Tves: “I… I… don’t know!”
+7. Kelvin looks at Tves’s hands. They are wet, and so are the sleeves of his cloak. Kelvin has seen magic before but says no more. Inside, he knows he now has a second ward to protect.
+8. Kelvin: “I think, young man, you should come with me and Eleanor here. It seems you’ll be facing trouble here in Halcyon if you stay.”
+
+**In the game:** the farewell plays in the forge, a separate interior map. The chase plays on the Port Halcyon town map at night, as a scripted scene, before the three walk out of the gate onto the world map.
 
 **First destination: Durnholt,** the Dwarves’ halls under the Ironbold Mountains, out of reach of the High Elves’ recruiters. The road runs west, skirting Aurelhold and its spies, and the party grows along it:
 

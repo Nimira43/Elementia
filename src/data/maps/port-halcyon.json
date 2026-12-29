@@ -2,80 +2,120 @@
   "id": "port-halcyon",
   "name": "Port Halcyon",
   "kind": "town",
-  "width": 44,
-  "height": 30,
+  "width": 80,
+  "height": 50,
   "rows": [
-    "############################################",
-    "#...................cc.....................#",
-    "#...................cc.............fffffff.#",
-    "#..HHHHHHHHHH...b...cc..HHHHHHHHHH.f.....f.#",
-    "#..H________H..T....cc..H________H.fb....f.#",
-    "#..H________H.......cc..H________H.f..T..f.#",
-    "#..H________H.......cc..H________H.f....bf.#",
-    "#..H________H....T..cc..H________H.f.....f.#",
-    "#..H________H.......cc..H________H.fff.fff.#",
-    "#..HHwHHDHHwH.T.....cc..HHwHDHHwHH.........#",
-    "#.......=...........cc......=..............#",
-    "#.......=...........cc......=....b.........#",
-    "::::::::::::::::::::cc:::::::::::::::::::::#",
-    "::::::::::::::::::::cc:::::::::::::::::::::#",
-    "#...................cc.....................#",
-    "#..HHHHHHH..mcmcmcm.cc...HHHHHHH..HHHHHHH..#",
-    "#..H_____H..ccccccc.cc...H_____H..H_____H..#",
-    "#..H_____H..ccccccc.cc...H_____H..H_____H..#",
-    "#..H_____H.bcccoccc.cc.T.H_____H..H_____H..#",
-    "#..H_____H..ccccccc.cc...H_____H..H_____H..#",
-    "#..HwHDHwH..ccccccc.cc...HwHDHwH..HwHDHwH..#",
-    "#.T...=.............cc......=........=...T.#",
-    "#cccccccccccccccccccccccccccccccccccccccccc#",
-    "#cccccccccccccccccccccccccccccccccccccccccc#",
-    "#cccccccccccccccccccccccccccccccccccccccccc#",
-    "~~~~~~~~jj~~~~~~~~jj~~~~~~~~~~~jj~~~~~~~~~~~",
-    "~~~~~~~~jj~~~~~~~~jj~~~~~~~~~~~jj~~~~~~~~~~~",
-    "~~~~~~~~jj~~~~~~~~jj~~~~~~~~~~~jj~~~~~~~~~~~",
-    "~~~~~~~~jj~~~~~~~~jj~~~~~~~~~~~jj~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    "############.................................###############.................s~~",
+    "#==========#......................########...#:::::::::::::#................ss~~",
+    "#=HwDHHHDH=#.....................##======#...#:HHwHHHHHwHH:#..............~~~~~~",
+    "#=H___H__H=#.....................#==HDwH=#...#:H____H____H:####################~",
+    "#=H___H_HH=#######################=HH__H=#####:w____H____w::::::::ccc~~~~~~~~~~~",
+    "#=HHHHHHH::::::::::::::::==========H___H======:H____H____H:HHwHwHHccc~~~~~~~~~~~",
+    "#:::::::::HHHHHHH:HHHHHH:HHHwHHwHH=H___H=HHHwH:HwHDHHHDwHH:H_____Hccc~~~~~~~~j~~",
+    "#:HHHHHHH:H__H__H:H____H:H_______w=HHH_H=H___D:::::::ccccccH_____Hcccjjjjjjjjj~~",
+    "#:H_____H:H__H__w:w____w:w_______H===HHH=w___HHH:HHwHcHHHHcHwHDHwHccc~~~~~~~~j~~",
+    "#:w_____w:w__H__H:HHwDHH:H_______HDH=====H_____w:H__HcH__Hccccccccccc~~~~~~~~j~~",
+    "#:H_____H:H__H__w::::::::HHDwHHH___HHwHH=H__HHHH:D__HcH__HHHwHHccccc~~~~~~~~~j~~",
+    "#:HHwDwHH:HDwHwDH:HHHwHH:======w_______H=HHHH__w:H__wcH_______Hccccc~~~jjj~~~j~~",
+    "ccccccccccccccccccw____H:HHwDH=H_______w=H____HH:H__Hcw_______wccccc~~~~~j~~~~~~",
+    "ccccccccccccccccccD____H:w___H=HHHHwHH_H=w____w::H__HcH_______Hccccc~~~~~j~~~~~~",
+    "#:HwDwHHH:HHwDwHH:HHHHHH:H___H=======HDH=H____H:HHHHHcH_______Dcccc~~~~~~j~~~j~~",
+    "#:H_____w:H_____H::H___H:HHHHHHHHwHH:::::HHwDHH:H___HcH_______Hccccjjjjjjjjjjj~~",
+    "#:w_____H:w___HHHH:H___w:H____H____H:HHH::::::::w___Hcw_______Hcccc~~~~~~~~~~j~~",
+    "#:H__HDHH:HHHHH__w:w___D:HH___H____w:H_HHH:HHHH:D___wcH_______wcccc~~~~~~~~~~j~~",
+    "#:H__H::::::::D__H:H___H::w___H____H:w___H:H__w:H___HcH_______Hcccc~~~~~~~~~~j~~",
+    "#:w__w:HDHwHDwHHwH:HHHHHH:HwDwHHwDwH:H___H:H__D:HHHwHcHDHHHwHHHcccc~~~~j~~~~~~~~",
+    "#:H__H:H___H___H:::::H__w:cccccccccccD___H:HHHH::::::cccccccccccccc~~~~j~~~~~~~~",
+    "#:H__H:H___H___w:HHH:w__HHcmmmmmmmmmcw___H:H__HHH:HwHDHwHHHwHDHHcccc~~~j~~~~~~~~",
+    "#:HwHH:HHwHHHwHH:H_H:H___wcmcccccccccHHHHH:w____w:H_____H______wcccc~~~j~~~~~j~~",
+    "#::::::::::::::::D_H:HH__DcmcmmmmmmmcH___H:H____H:H_____H______Hccccjjjjjjjjjj~~",
+    "#HHHHHHHHH=HHDwH=w_H::HHHHcccccmcccmcw___w:HHwDHH:w_____H______Hcccc~~~~~~~~~j~~",
+    "#___H____w=H___H=HHHH:H__HcmcmcmcmcccD___H::::::::H_____H__HHHHHHccc~~~~~~~~~j~~",
+    "#___H____H=H___H=D__H:w__DcmmmcmcmmmcH___H:HwDHHH:H_____H__H____wcc~~~~~~~~~~j~~",
+    "#DHHHHHDwH=HwHHH=w__H:H__wcccccccccccHHHHH:H____w:HHHHwHHwHH____Hcc~~~~~~~~~~j~~",
+    "#=w___H==========H__H:H__HcHHDwHHwDH:::::::w____H::::::::::H____Dcc~~~~~~~~~~~~~",
+    "#=H___H=HHHHwH=HHHHHH:HHHHcH___H___HH:HHwDHH__HHHH:HHHwHHH:w____Hcc~~~~jjj~~~~~~",
+    "#=HHDwH=w____H=w___HcccccccH___H____H:H____H__H__w:H_____H:H____Hccc~~~j~~~~~~~~",
+    "#=======H_HDHH=D___HcHHwHHcw___H____w:w____H__H__D:w_____w:HHwHHHccc~~~j~~~~~j~~",
+    "#HwHH=HwHHH====H___wcH___HcH___H____H:HHHHHHHHHH_H:H_____H::::::cccc~~~j~~~~~j~~",
+    "#___H=D___H=HHHHHwHHcH___HcHHwHHHHwHH::::::::::H_w:HHHHDHH:HHHwHHccc~~~j~~~~~j~~",
+    "##__D=HHH_w=w_H_HccccH___HccccccccccccHHDwHwDH:HHH:::::::::H____Hcccjjjjjjjjjj~~",
+    ".#__w=H_HHH=D_H_wcHHwH___HHHHwHHHwHHHcH___H__H::::HwDHHwDH:H____wccc~~~~~~~~~j~~",
+    ".#HHH=H__H==H_H_DcH_________________wcw___H__HwHH:H___H__H:w____Hccc~~~~~~~~~j~~",
+    ".#__D=HDwH=HHHHHHcD_________________DcH___H_____D:w___H__w:H____Dccc~~~~~~~~~j~~",
+    ".#__w======H____wcH_________________wcHHHHHH____H:H___H__H:H____Hccc~~~~~j~~~~~~",
+    ".#__H=HDwH=w__HHHcHHwH___HHHHwHHHwHHHcH____HHHHHH:HHHHHHHH:HHHwHHccc~~~~~j~~~~~~",
+    ".#HwH=H__H=H__D==ccccH___HccccccccccccH____H:::::::::::::::::::::ccc~~~~~j~~~~~~",
+    ".#====H__w=H__H=HHHHcw___wcTTTTTTTTTT:HH___w:HwHHHHwHH:HHHHHDHwHHHcccjjjjjjjjjj~",
+    ".#=HHHHHHH=HwHH=H__HcH___HcTT.b.=.bTT::H___H:H_______H:H_________Hccc~~~~j~~~~j~",
+    ".#=H___H========HDwHcHHwHHcTb...=...TT:w___H:H_______w:w_________wccc~~~~j~~~~j~",
+    ".#=HwDHH=HHHwHH=====ccccccc===========:H___H:H_______H:H_________Hccc~~~~~~~~~j~",
+    ".#=======H____HHHHH=HHHwH=T.....=.o.bT:HHDHH:HHwDHHwHH:HHHwHHHDHHHccc~~~~~~~~~~~",
+    ".#wDHwDH=w____H___H=H___H=TT.b..=.b.TT::::::::::::::::::::::::::::ccc~~~~~~~~~~~",
+    ".#__H__H=HHDwHHHDwH=HwDHH=#####################################################~",
+    ".#__H__H==================#...........................................ssss~~~~~~",
+    ".##########################............................................ssss~~~~~"
   ],
   "roofRows": [
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "   RRRRRRRRRR           tttttttttt          ",
-    "   RRRRRRRRRR           tttttttttt          ",
-    "   RRRRRRRRRR           tttttttttt          ",
-    "   RRRRRRRRRR           tttttttttt          ",
-    "   RRRRRRRRRR           tttttttttt          ",
-    "   RRRRRRRRRR           tttttttttt          ",
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "   ttttttt               RRRRRRR  RRRRRRR   ",
-    "   ttttttt               RRRRRRR  RRRRRRR   ",
-    "   ttttttt               RRRRRRR  RRRRRRR   ",
-    "   ttttttt               RRRRRRR  RRRRRRR   ",
-    "   ttttttt               RRRRRRR  RRRRRRR   ",
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "                                            ",
-    "                                            "
+    "                                                                                ",
+    "                                                                                ",
+    "                                                                                ",
+    "   RRR RR                                       RRRR RRRR                       ",
+    "   RRR R                             tt         RRRR RRRR                       ",
+    "                                    ttt         RRRR RRRR                       ",
+    "                                    ttt                     RRRRR               ",
+    "           RR RR   RRRR   RRRRRRR     t   ttt               RRRRR               ",
+    "   RRRRR   RR RR   RRRR   RRRRRRR         ttt                                   ",
+    "   RRRRR   RR RR          RRRRRRR         ttttt   RR   RR                       ",
+    "   RRRRR   RR RR                RRR       tt      RR   RR                       ",
+    "                                RRRRRRR      tt   RR   RRRRRRR                  ",
+    "                   RRRR         RRRRRRR   tttt    RR   RRRRRRR                  ",
+    "                   RRRR   ttt         R   tttt    RR   RRRRRRR                  ",
+    "                          ttt             tttt         RRRRRRR                  ",
+    "   RRRRR   RRRRR    RRR                          RRR   RRRRRRR                  ",
+    "   RRRRR   RRR      RRR   tttt tttt              RRR   RRRRRRR                  ",
+    "   RR          RR   RRR    ttt tttt   t          RRR   RRRRRRR                  ",
+    "   RR          RR   RRR    ttt tttt   ttt   RR   RRR   RRRRRRR                  ",
+    "   RR                                 ttt   RR                                  ",
+    "   RR   RRR RRR       RR              ttt                                       ",
+    "   RR   RRR RRR       RR              ttt   RR                                  ",
+    "                  t   RRR                   RRRR   RRRRR RRRRRR                 ",
+    "                  t    RR             ttt   RRRR   RRRRR RRRRRR                 ",
+    "                  t                   ttt          RRRRR RRRRRR                 ",
+    " ttt tttt   ttt        RR             ttt          RRRRR RR                     ",
+    " ttt tttt   ttt   tt   RR             ttt          RRRRR RR RRRR                ",
+    "                  tt   RR                   tttt            RRRR                ",
+    "   ttt            tt   RR                   tttt            RRRR                ",
+    "   ttt                      ttt ttt         tt              RRRR                ",
+    "         tttt   ttt         ttt tttt   tttt tt RR   RRRRR   RRRR                ",
+    "         t      ttt         ttt tttt   tttt tt RR   RRRRR                       ",
+    "                ttt   RRR   ttt tttt            R   RRRRR                       ",
+    " ttt   ttt            RRR                       R                               ",
+    "  tt     t   t t      RRR                                   RRRR                ",
+    "  tt   t     t t      RRR              RRR RR               RRRR                ",
+    "       tt    t t   RRRRRRRRRRRRRRRRR   RRR RR      RRR RR   RRRR                ",
+    "  tt               RRRRRRRRRRRRRRRRR   RRR RRRRR   RRR RR   RRRR                ",
+    "  tt        tttt   RRRRRRRRRRRRRRRRR        RRRR   RRR RR   RRRR                ",
+    "  tt        tt        RRR              RRRR                                     ",
+    "       tt   tt        RRR              RRRR                                     ",
+    "       tt   tt        RRR               RRR                                     ",
+    "                 tt   RRR               RRR   RRRRRRR   RRRRRRRRR               ",
+    "    ttt                                 RRR   RRRRRRR   RRRRRRRRR               ",
+    "                                        RRR   RRRRRRR   RRRRRRRRR               ",
+    "          tttt                                                                  ",
+    "          tttt ttt   ttt                                                        ",
+    "  tt tt                                                                         ",
+    "  tt tt                                                                         ",
+    "                                                                                "
   ],
   "spawn": {
-    "x": 2,
-    "y": 12
+    "x": 58,
+    "y": 14
   },
   "entrances": [
     {
       "id": "gate",
-      "x": 2,
+      "x": 1,
       "y": 12
     }
   ],
@@ -93,45 +133,246 @@
   ],
   "npcs": [
     {
-      "id": "gate-guard",
-      "name": "Gate guard",
-      "sprite": "townsman",
-      "x": 3,
-      "y": 11,
+      "id": "reuel",
+      "name": "Reuel",
+      "sprite": "reuel",
+      "x": 57,
+      "y": 14,
       "lines": [
         {
-          "speaker": "Gate guard",
-          "text": "West road’s been bad lately. Keep your eyes on the bushes."
+          "speaker": "Reuel",
+          "text": "Hello"
         }
       ]
     },
     {
-      "id": "fishwife",
-      "name": "Fishwife",
-      "sprite": "townswoman",
-      "x": 13,
-      "y": 23,
+      "id": "eleanor",
+      "name": "Eleanor",
+      "sprite": "eleanor",
+      "x": 58,
+      "y": 15,
       "lines": [
         {
-          "speaker": "Fishwife",
-          "text": "Herring! Fresh this morning. Well, this morning’s morning."
+          "speaker": "Eleanor",
+          "text": "What's up!"
         }
       ]
     },
     {
-      "id": "stallholder",
-      "name": "Stallholder",
-      "sprite": "townsman",
-      "x": 17,
+      "id": "kelvin",
+      "name": "Kelvin",
+      "sprite": "kelvin",
+      "x": 59,
       "y": 16,
       "lines": [
         {
-          "speaker": "Stallholder",
-          "text": "Nothing for sale yet, love. Come back when there’s a shop to be had."
+          "speaker": "Kelvin",
+          "text": "Bah humbug!"
+        }
+      ]
+    },
+    {
+      "id": "tves",
+      "name": "Tves",
+      "sprite": "tves",
+      "x": 36,
+      "y": 15,
+      "lines": [
+        {
+          "speaker": "Tves",
+          "text": "Help!"
+        }
+      ]
+    },
+    {
+      "id": "bad-guy-1",
+      "name": "Bad Guy 1",
+      "sprite": "townsman",
+      "x": 33,
+      "y": 14,
+      "lines": [
+        {
+          "speaker": "Bad Guy 1",
+          "text": "Oy!"
         }
       ]
     }
   ],
-  "pickups": [],
+  "areas": [
+    {
+      "name": "Guildgate",
+      "kind": "district",
+      "x": 1,
+      "y": 6,
+      "w": 23,
+      "h": 17
+    },
+    {
+      "name": "Guildgate",
+      "kind": "district",
+      "x": 11,
+      "y": 1,
+      "w": 13,
+      "h": 5
+    },
+    {
+      "name": "The Scrapes",
+      "kind": "district",
+      "x": 1,
+      "y": 1,
+      "w": 10,
+      "h": 5
+    },
+    {
+      "name": "The Scrapes",
+      "kind": "district",
+      "x": 24,
+      "y": 1,
+      "w": 24,
+      "h": 13
+    },
+    {
+      "name": "The Saltmarket",
+      "kind": "district",
+      "x": 24,
+      "y": 14,
+      "w": 24,
+      "h": 18
+    },
+    {
+      "name": "Kirkgate",
+      "kind": "district",
+      "x": 24,
+      "y": 32,
+      "w": 24,
+      "h": 17
+    },
+    {
+      "name": "Cotters’ End",
+      "kind": "district",
+      "x": 1,
+      "y": 23,
+      "w": 23,
+      "h": 26
+    },
+    {
+      "name": "Anvil Quay",
+      "kind": "district",
+      "x": 48,
+      "y": 1,
+      "w": 32,
+      "h": 20
+    },
+    {
+      "name": "The Ropewalk",
+      "kind": "district",
+      "x": 48,
+      "y": 21,
+      "w": 32,
+      "h": 29
+    },
+    {
+      "name": "The Salt Cellar",
+      "kind": "place",
+      "x": 2,
+      "y": 2,
+      "w": 4,
+      "h": 4
+    },
+    {
+      "name": "Hobb’s Netloft",
+      "kind": "place",
+      "x": 6,
+      "y": 2,
+      "w": 4,
+      "h": 4
+    },
+    {
+      "name": "The Gilded Gull",
+      "kind": "place",
+      "x": 2,
+      "y": 14,
+      "w": 7,
+      "h": 9
+    },
+    {
+      "name": "The Drowned Rat",
+      "kind": "place",
+      "x": 25,
+      "y": 6,
+      "w": 11,
+      "h": 5
+    },
+    {
+      "name": "The Drowned Rat",
+      "kind": "place",
+      "x": 31,
+      "y": 10,
+      "w": 9,
+      "h": 5
+    },
+    {
+      "name": "The Rookery",
+      "kind": "place",
+      "x": 35,
+      "y": 3,
+      "w": 5,
+      "h": 6
+    },
+    {
+      "name": "The Tarred Hand",
+      "kind": "place",
+      "x": 37,
+      "y": 16,
+      "w": 5,
+      "h": 7
+    },
+    {
+      "name": "The Crooked Anchor",
+      "kind": "place",
+      "x": 11,
+      "y": 37,
+      "w": 6,
+      "h": 6
+    },
+    {
+      "name": "Tidekirk",
+      "kind": "place",
+      "x": 18,
+      "y": 31,
+      "w": 19,
+      "h": 13
+    },
+    {
+      "name": "Reuel’s Forge",
+      "kind": "place",
+      "x": 54,
+      "y": 8,
+      "w": 9,
+      "h": 12
+    },
+    {
+      "name": "The Glebe Garden",
+      "kind": "place",
+      "x": 27,
+      "y": 41,
+      "w": 10,
+      "h": 6
+    }
+  ],
+  "pickups": [
+    {
+      "id": "port-halcyon-garden-herb-1",
+      "kind": "herb",
+      "x": 29,
+      "y": 43
+    },
+    {
+      "id": "port-halcyon-garden-herb-2",
+      "kind": "herb",
+      "x": 35,
+      "y": 43
+    }
+  ],
   "encounters": []
 }

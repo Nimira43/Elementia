@@ -1,7 +1,13 @@
 // Elementia map editor. Paints with the game's own tiles, so what you see here
 // is what you get in the game. Maps are saved straight into src/data/maps
 // while `npm run dev` is running; otherwise they download as .json files.
-import { TILE, TERRAIN, PALETTE_GROUPS, buildTileset } from '../engine/tiles.js'
+import {
+  TILE,
+  TERRAIN,
+  PALETTE_GROUPS,
+  buildTileset,
+  displayTile,
+} from '../engine/tiles.js'
 import { buildSprites, PEOPLE_SPRITES } from '../engine/sprites.js'
 import { buildIcons, ICON_TILES } from '../engine/icons.js'
 import { MAPS as BUNDLED_MAPS } from '../data/maps.js'
@@ -72,6 +78,7 @@ function fromJson(json) {
     npcs,
     pickups,
     towns,
+    areas,
     ...extra
   } = json
   return {
@@ -88,6 +95,7 @@ function fromJson(json) {
     npcs: clone(npcs || []),
     pickups: clone(pickups || []),
     towns: clone(towns || []),
+    areas: clone(areas || []),
     extra: clone(extra), // anything else (encounters, random battles…) is kept as it was
   }
 }
@@ -112,6 +120,7 @@ function toJson(d) {
   if (d.exits.length) json.exits = d.exits
   if (d.towns.length) json.towns = d.towns
   if (d.npcs.length) json.npcs = d.npcs
+  if (d.areas.length) json.areas = d.areas
   json.pickups = d.pickups
   return { ...json, ...d.extra }
 }
@@ -131,6 +140,7 @@ function blankDoc({ id, name, kind, width, height, fill }) {
     npcs: [],
     pickups: [],
     towns: [],
+    areas: [],
     extra: { encounters: [] },
   }
 }
@@ -212,6 +222,11 @@ const MARKERS = [
     name: 'Town icon',
     hint: 'For world maps: a town you can walk into. 2 × 2 tiles.',
   },
+  {
+    id: 'area',
+    name: 'Area name',
+    hint: 'Drag a rectangle over a district or a building. Its name appears when the party walks in.',
+  },
 ]
 
 // ---- Markers -------------------------------------------------------------------
@@ -222,10 +237,13 @@ function markerList(type) {
     person: doc.npcs,
     herb: doc.pickups,
     town: doc.towns,
+    area: doc.areas,
   }[type]
 }
 
-function markerAt(x, y) {
+// Areas are big, so they only count when selecting or drawing areas;
+// otherwise clicking inside a district would never place anything
+function markerAt(x, y, withAreas = false) {
   const within = (m, w = 1, h = 1) =>
     x >= m.x && y >= m.y && x < m.x + w && y < m.y + h
   for (const m of doc.npcs) if (within(m)) return { type: 'person', ref: m }
@@ -237,6 +255,12 @@ function markerAt(x, y) {
   for (const m of doc.exits)
     if (within(m, m.w || 1, m.h || 1)) return { type: 'exit', ref: m }
   if (doc.spawn && within(doc.spawn)) return { type: 'spawn', ref: doc.spawn }
+  if (withAreas) {
+    // The smallest area under the mouse, so a building wins over its district
+    const hits = doc.areas.filter((a) => within(a, a.w, a.h))
+    hits.sort((a, b) => a.w * a.h - b.w * b.h)
+    if (hits[0]) return { type: 'area', ref: hits[0] }
+  }
   return null
 }
 
@@ -299,6 +323,20 @@ function placeMarker(type, x, y) {
     doc.towns.push(ref)
   }
   select({ type, ref })
+}
+
+function addArea(a, b) {
+  pushUndo()
+  const ref = {
+    name: 'New area',
+    kind: 'district',
+    x: Math.max(0, Math.min(a.x, b.x)),
+    y: Math.max(0, Math.min(a.y, b.y)),
+    w: Math.abs(a.x - b.x) + 1,
+    h: Math.abs(a.y - b.y) + 1,
+  }
+  doc.areas.push(ref)
+  select({ type: 'area', ref })
 }
 
 function deleteMarker(m) {
@@ -429,7 +467,14 @@ function draw() {
 
   for (let y = y0; y <= y1; y++)
     for (let x = x0; x <= x1; x++)
-      tiles.draw(ctx, doc.ground[y][x], x, y, x * TILE, y * TILE)
+      tiles.draw(
+        ctx,
+        displayTile(doc.ground[y][x], doc.ground[y + 1]?.[x]),
+        x,
+        y,
+        x * TILE,
+        y * TILE,
+      )
 
   // Markers that sit on the ground: town icons, herbs, people
   for (const t of doc.towns)
@@ -450,6 +495,23 @@ function draw() {
 
   // The markers you can't see in the game
   const lw = 2 / view.scale
+  if (layer === 'markers') {
+    // Named areas: purple for districts, teal for single buildings
+    for (const a of doc.areas) {
+      const colour = a.kind === 'place' ? '#7fd1c7' : '#b48ee8'
+      ctx.strokeStyle = colour
+      ctx.lineWidth = lw
+      ctx.setLineDash([6 / view.scale, 4 / view.scale])
+      ctx.strokeRect(
+        a.x * TILE + 1,
+        a.y * TILE + 1,
+        a.w * TILE - 2,
+        a.h * TILE - 2,
+      )
+      ctx.setLineDash([])
+      label(a.x * TILE + 2, a.y * TILE + 17 / view.scale, a.name, colour)
+    }
+  }
   if (doc.spawn) flag(doc.spawn.x, doc.spawn.y, '#5fd17a', 'S')
   for (const e of doc.entrances) flag(e.x, e.y, '#5aa9e6', 'E', e.id)
   for (const e of doc.exits) {
@@ -502,8 +564,9 @@ function draw() {
   if (selected) {
     const r = selected.ref
     const size = selected.type === 'town' ? ICON_TILES : 1
-    const ww = selected.type === 'exit' ? r.w || 1 : size
-    const hh = selected.type === 'exit' ? r.h || 1 : size
+    const sized = ['exit', 'area'].includes(selected.type)
+    const ww = sized ? r.w || 1 : size
+    const hh = sized ? r.h || 1 : size
     ctx.strokeStyle = '#ffffff'
     ctx.lineWidth = 3 / view.scale
     ctx.strokeRect(r.x * TILE - 2, r.y * TILE - 2, ww * TILE + 4, hh * TILE + 4)
@@ -605,9 +668,18 @@ canvas.addEventListener('pointerdown', (e) => {
   if (!inside(t.x, t.y)) return
 
   if (layer === 'markers') {
-    const m = markerAt(t.x, t.y)
+    const m = markerAt(t.x, t.y, ['select', 'area'].includes(markerTool))
     if (e.button === 2) return deleteMarker(m)
     if (e.button !== 0) return
+    // Area names are drawn as a rectangle, like the Rectangle tool
+    if (markerTool === 'area' && (!m || m.type === 'area') && !e.shiftKey) {
+      if (m && m.type === 'area' && selected?.ref === m.ref) {
+        dragging = { start: t, orig: { x: m.ref.x, y: m.ref.y }, moved: false }
+        return
+      }
+      rectStart = t
+      return
+    }
     if (m) {
       select(m)
       // Only counts as an edit once it actually moves
@@ -671,7 +743,10 @@ canvas.addEventListener('pointermove', (e) => {
 function endPointer() {
   if (panning) canvas.style.cursor = ''
   panning = null
-  if (rectStart && hover) fillRect(rectStart, hover)
+  if (rectStart && hover) {
+    if (layer === 'markers') addArea(rectStart, hover)
+    else fillRect(rectStart, hover)
+  }
   rectStart = null
   painting = false
   dragging = null
@@ -943,6 +1018,16 @@ function markerIcon(c, id) {
     c.scale(0.5, 0.5)
     icons.draw(c, 'town', 0, 0)
     c.restore()
+  } else if (id === 'area') {
+    c.strokeStyle = '#b48ee8'
+    c.lineWidth = 2
+    c.setLineDash([4, 3])
+    c.strokeRect(3, 3, 26, 26)
+    c.fillStyle = '#b48ee8'
+    c.font = 'bold 12px monospace'
+    c.textAlign = 'center'
+    c.textBaseline = 'middle'
+    c.fillText('Aa', 16, 17)
   }
 }
 
@@ -1071,7 +1156,7 @@ function renderProps() {
     const p = document.createElement('p')
     p.className = 'hint'
     p.innerHTML =
-      `${doc.npcs.length} people · ${doc.exits.length} exits · ${doc.entrances.length} entrances · ${doc.towns.length} towns · ${doc.pickups.length} herbs<br><br>` +
+      `${doc.npcs.length} people · ${doc.exits.length} exits · ${doc.entrances.length} entrances · ${doc.towns.length} towns · ${doc.pickups.length} herbs · ${doc.areas.length} named areas<br><br>` +
       '<strong>Mouse:</strong> left paints, right picks a tile up, wheel zooms, middle-drag or Space-drag pans.<br>' +
       '<strong>Keys:</strong> B brush, F fill, R rectangle, I pick, [ ] brush size, 1 2 3 layers, G grid, 0 fit, Ctrl+Z undo, Ctrl+S save.'
     el.append(p)
@@ -1265,6 +1350,47 @@ function renderProps() {
     p.textContent =
       'The dashed gold square on the map shows where the party comes out.'
     el.append(p)
+  } else if (type === 'area') {
+    el.append(
+      field(
+        'Name',
+        textInput(
+          r.name,
+          edit((v) => (r.name = v || r.name)),
+        ),
+      ),
+      field(
+        'Kind',
+        selectInput(
+          r.kind || 'district',
+          [
+            ['district', 'District (a part of town)'],
+            ['place', 'Building or place'],
+          ],
+          edit((v) => (r.kind = v)),
+        ),
+      ),
+    )
+    const pair = document.createElement('div')
+    pair.className = 'pair'
+    pair.append(
+      textInput(
+        r.w,
+        edit((v) => (r.w = Math.max(1, v | 0))),
+        { type: 'number', min: 1 },
+      ),
+      textInput(
+        r.h,
+        edit((v) => (r.h = Math.max(1, v | 0))),
+        { type: 'number', min: 1 },
+      ),
+    )
+    el.append(field('Size in tiles (width × height)', pair))
+    const p = document.createElement('p')
+    p.className = 'hint'
+    p.textContent =
+      'The name appears when the party walks in. Where areas overlap, the smallest wins, so a building inside a district shows its own name.'
+    el.append(p)
   } else if (type === 'herb') {
     const p = document.createElement('p')
     p.className = 'hint'
@@ -1308,7 +1434,7 @@ function resize(w, h) {
   doc.width = w
   doc.height = h
   const keep = (m) => m.x < w && m.y < h
-  for (const k of ['entrances', 'exits', 'npcs', 'pickups', 'towns'])
+  for (const k of ['entrances', 'exits', 'npcs', 'pickups', 'towns', 'areas'])
     doc[k] = doc[k].filter(keep)
   if (doc.spawn && !keep(doc.spawn)) doc.spawn = { x: 0, y: 0 }
   renderProps()

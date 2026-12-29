@@ -37,6 +37,21 @@ export const TERRAIN = {
 
 export const PALETTE_GROUPS = ['Ground', 'Water', 'Nature', 'Buildings', 'Town']
 
+// Walls only show their timber front when they face the street. A wall,
+// window or door with more building directly below it (another wall or the
+// floor of a room) is seen from above instead, as the top of the wall.
+// These top versions are drawn automatically and never painted by hand.
+const BUILDING = new Set(['housewall', 'window', 'door', 'floor'])
+const SEEN_FROM_ABOVE = {
+  housewall: 'housewallTop',
+  window: 'windowTop',
+  door: 'doorTop',
+}
+export function displayTile(name, below) {
+  const top = SEEN_FROM_ABOVE[name]
+  return top && BUILDING.has(below) ? top : name
+}
+
 // Character → tile name, for reading map files
 export const CHAR_TO_TILE = Object.fromEntries(
   Object.entries(TERRAIN).map(([name, t]) => [t.ch, name]),
@@ -196,6 +211,39 @@ const painters = {
     g.fillRect(0, 24, TILE, 8)
     for (let x = 0; x < TILE; x += 8)
       px(g, x + (r() < 0.5 ? 0 : 2), 26, '#837a6d', 6, 4)
+  },
+  housewallTop(g, r) {
+    // The top of a timber wall: dark beams with a lighter capping
+    g.fillStyle = '#5b3f27'
+    g.fillRect(0, 0, TILE, TILE)
+    for (let i = 0; i < 6; i++)
+      px(
+        g,
+        Math.floor(r() * 14) * 2 + 2,
+        Math.floor(r() * 14) * 2 + 2,
+        '#523823',
+        4,
+        2,
+      )
+    px(g, 0, 0, '#7a5636', 32, 2)
+    px(g, 0, 0, '#7a5636', 2, 32)
+    px(g, 0, 30, '#3f2a18', 32, 2)
+    px(g, 30, 0, '#3f2a18', 2, 32)
+    px(g, 4, 14, '#6e4e31', 24, 4)
+  },
+  windowTop(g, r) {
+    painters.housewallTop(g, r)
+    px(g, 8, 12, '#3b2a1a', 16, 8)
+    px(g, 10, 14, '#9cc3d8', 12, 4)
+    px(g, 10, 14, '#c8e1ee', 4, 2)
+  },
+  doorTop(g, r) {
+    // A doorway seen from above: the threshold boards between the posts
+    painters.housewallTop(g, r)
+    px(g, 4, 4, '#8f6a42', 24, 24)
+    for (let y = 4; y < 28; y += 6) px(g, 4, y + 4, '#6a4b2e', 24, 2)
+    px(g, 4, 4, '#3b2a1a', 24, 2)
+    px(g, 4, 26, '#3b2a1a', 24, 2)
   },
   window(g, r) {
     painters.housewall(g, r)
