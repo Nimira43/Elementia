@@ -1,7 +1,3 @@
-# A rough first draft of Port Halcyon, so towns can be tested. Nick will
-# redesign it in the map editor; once he has, don't run this again (it would
-# overwrite his version).
-#   python3 tools/make-port-halcyon-draft.py src/data/maps/port-halcyon.json
 import json, sys
 
 W, H = 44, 30

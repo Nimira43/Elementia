@@ -89,25 +89,7 @@
       "entry": "gate"
     }
   ],
-  "npcs": [
-    {
-      "id": "reuel",
-      "name": "Reuel",
-      "sprite": "reuel",
-      "x": 111,
-      "y": 31,
-      "lines": [
-        {
-          "speaker": "Reuel",
-          "text": "Go on, Eleanor. Kelvin knows the road to Durnholt better than anyone."
-        },
-        {
-          "speaker": "Reuel",
-          "text": "The forge will be here when you come home."
-        }
-      ]
-    }
-  ],
+  "npcs": [],
   "pickups": [
     {
       "id": "herb-0",

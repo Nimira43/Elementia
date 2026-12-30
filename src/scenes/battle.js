@@ -535,7 +535,7 @@ export function battleScene(game, { encounter }) {
         game.state = newGame()
         return game.scenes.set(exploreScene, { intro: true })
       }
-      game.state = { picked: {}, bag: {}, ...saved }
+      game.state = { picked: {}, bag: {}, flags: {}, ...saved }
       return game.scenes.set(exploreScene, {
         toast: 'Your last save has been loaded.',
       })

@@ -1,6 +1,6 @@
 # Elementia
 
-The road out of Port Halcyon. Start beside Reuel outside the Port, walk into the town, then roam a Final Fantasy-style world map west of it: pick healing herbs, get ambushed by bandits (**Battle incoming!!!**), fight them on a tactical grid, carry on to a pack of wolves. Towns are designed in the map editor.
+The opening of the story and the road out of Port Halcyon. A new game starts in Reuel's forge after dinner. Eleanor and Kelvin slip out into the night-time Port, run into Tves being chased by card players near the west gate, and leave together at dawn. Then roam a Final Fantasy-style world map west of it: pick healing herbs, get ambushed by bandits (**Battle incoming!!!**), fight them on a tactical grid, carry on to a pack of wolves. Towns are designed in the map editor.
 
 ## Run it
 
@@ -59,6 +59,30 @@ In battle each character can **Move** once and **act** once per turn, in either 
 
 Built in but **switched off** during development (`src/config.js`). Add `?random` to the address to turn them on. Each map can have a `random` table: chance per step, minimum steps between fights, safe terrain (road, cobbles, sand) and enemy groups. Random fights can happen again; scripted ones happen once.
 
+## Story scenes
+
+Scenes live in `src/data/story.js` as plain lists of steps. Each belongs to a map and starts when the party arrives there (`on: 'enter'`) or walks into a rectangle (`on: 'area'`). Its `when` checks the story flags, and when it finishes it sets a flag with its own id, so it plays once (unless `repeat: true`). Flags and the time of day are saved with the game.
+
+| Step | What it does |
+| --- | --- |
+| `{ say: [{ speaker, text }, …] }` | Dialogue (leave out `speaker` for narration) |
+| `{ walk: 'kelvin', to: [x, y], speed }` | Walks someone there, round walls. `'hero'` is Eleanor |
+| `{ spawn: 'tves', sprite: 'tves', at: [x, y] }` | Brings someone on. `at: 'hero'` puts them beside Eleanor; `follow: true` makes them follow her |
+| `{ remove: 'tves' }`, `{ place: 'hero', at: [x, y] }`, `{ face: 'kelvin', left: true }` | Take off, put somewhere, turn round |
+| `{ fall: 'tves' }`, `{ rise: 'tves' }` | Knocked down, back up |
+| `{ follow: 'kelvin' }`, `{ unfollow: 'kelvin' }` | Walk behind Eleanor, or stop |
+| `{ splash: ['thug1', …] }` | Water crashes down on them; they drip for a while |
+| `{ fade: 'out' }`, `{ fade: 'in' }`, `{ wait: 1 }` | Fades and pauses |
+| `{ tint: 'night' }`, `'evening'`, `null` | Time of day (null is daylight) |
+| `{ join: 'tves' }`, `{ flag: 'name' }`, `{ save: true }` | Add to the party, set a flag, save |
+| `{ toast: '…' }`, `{ caption: '…', sub: '…' }` | A message, or a big caption |
+| `{ travel: 'port-halcyon', at: 'forge' }` | Move to another map, arriving at an entrance |
+| `{ together: [ …steps… ] }` | Several things at once; a `[ … ]` list inside runs in order |
+
+The opening: `forge-talk` (Reuel's forge), `night-walk` (Kelvin walks with Eleanor in the Port until the chase), `tves-chase` (the gate approach, x 1–9, y 11–14), `dawn` (the west road). Tves joins in `tves-chase`; the party starts as Eleanor and Kelvin.
+
+**Reuel's forge** (`reuels-forge.json`) is a separate interior. Both forge doors in Port Halcyon lead into it, and its door leads back out onto the quay. It's a first draft (`tools/make-reuels-forge-draft.py`) for you to redesign. Keep the dinner-table spot (Eleanor 18,6, Kelvin 16,6, Reuel 20,6), or change the numbers in `story.js` to match.
+
 ## The map editor
 
 `npm run editor` (or open `/editor.html` while `npm run dev` is running). It paints with the game's own tiles, so what you see is what you get.
@@ -91,6 +115,8 @@ Built in but **switched off** during development (`src/config.js`). Add `?random
 
 Walls work out their own look: a house wall, window or door with the street below it shows its timber front; one with more building below it is drawn from above as a wall top (`displayTile` in `src/engine/tiles.js`). Only the three plain tiles are ever painted.
 
+Interior tiles: stone floor `p`, forge hearth `h`, anvil `a`, table `x`, bench `n`, barrels `r`, bed `k`.
+
 Tiles: grass `.`, dirt path `=`, gravel road `:`, cobbles `c`, sand `s`, sea `~`, lake `L`, jetty `j`, trees `T`, rocks `^`, bushes `b`, house wall `H`, window `w`, door `D`, wooden floor `_`, town wall `#`, fence `f`, well `o`, market stall `m`; roofs: tiled `R`, thatched `t`.
 
 ## Saving
@@ -111,6 +137,8 @@ src/
   state.js           new game / party helpers
   engine/
     loop.js          fixed 60 Hz update, draw every frame
+    script.js        runs story scenes step by step
+    actors.js        people in scenes: walking, falling, following
     input.js         keyboard + mouse, key repeat
     scenes.js        scene switching
     tiles.js         32×32 placeholder tiles, terrain rules and map characters
@@ -123,11 +151,12 @@ src/
   data/
     party.js         characters and actions (items used in battle too)
     items.js         things you can carry, and carry weight
+    story.js         the story scenes (the opening so far)
     enemies.js       bandits, archer, wolf
     maps/            every map, loaded automatically (see Map files)
   scenes/
     title.js         title screen
-    explore.js       world map and towns: walking, people, roofs, herbs, travel, menu
+    explore.js       world map and towns: walking, people, roofs, herbs, travel, scenes, menu
     battle.js        tactical battle + enemy AI
 ```
 

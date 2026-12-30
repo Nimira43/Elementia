@@ -1,6 +1,3 @@
-# Generates the first world map (the west road). Once you've edited
-# halcyon-road.json in the map editor, don't run this again: it would
-# overwrite your changes.
 import json, math, random, sys
 from collections import deque
 

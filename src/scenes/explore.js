@@ -17,6 +17,9 @@ import {
 } from '../state.js'
 import { ITEMS } from '../data/items.js'
 import { CONFIG } from '../config.js'
+import { STORY } from '../data/story.js'
+import { createScript } from '../engine/script.js'
+import { createActors, findPath } from '../engine/actors.js'
 import { battleScene } from './battle.js'
 import { titleScene } from './title.js'
 
@@ -25,22 +28,6 @@ const SPEED = 6.5 // tiles per second
 // drawn full size, like battles
 const ZOOM = { world: 0.5, town: 1 }
 const INCOMING_TIME = 1.6 // seconds the "Battle incoming" warning shows
-
-// Placeholder opening until the forge and the Tves scene are built
-const INTRO = [
-  {
-    speaker: 'Reuel',
-    text: 'Durnholt, Eleanor. Under the mountain, the King’s recruiters can’t reach you. Kelvin knows the way.',
-  },
-  {
-    speaker: 'Kelvin',
-    text: 'I know the way. I also know we should have left an hour ago.',
-  },
-  { speaker: 'Tves', text: 'Then stop talking, dwarf, and start walking.' },
-  {
-    text: 'Eleanor, Kelvin and Tves stand outside Port Halcyon’s west gate. Arrow keys to walk; walk into people to talk; Esc for the menu. Look out for healing herbs off the road.',
-  },
-]
 
 const inRect = (x, y, r) =>
   x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h
@@ -80,11 +67,36 @@ function drawHerb(ctx, x, y, time, seed) {
   }
 }
 
+// Darkness for night (blue) and evening (warm), with light round the party
+const tintLayer = document.createElement('canvas')
+function drawTint(ctx, kind, x, y) {
+  const w = 640
+  const h = 360
+  if (tintLayer.width !== w) {
+    tintLayer.width = w
+    tintLayer.height = h
+  }
+  const t = tintLayer.getContext('2d')
+  t.globalCompositeOperation = 'source-over'
+  t.clearRect(0, 0, w, h)
+  t.fillStyle = kind === 'night' ? 'rgba(6,10,34,0.62)' : 'rgba(40,18,4,0.32)'
+  t.fillRect(0, 0, w, h)
+  t.globalCompositeOperation = 'destination-out'
+  const r = kind === 'night' ? 120 : 200
+  const g = t.createRadialGradient(x, y, 10, x, y, r)
+  g.addColorStop(0, 'rgba(0,0,0,0.85)')
+  g.addColorStop(1, 'rgba(0,0,0,0)')
+  t.fillStyle = g
+  t.fillRect(0, 0, w, h)
+  ctx.drawImage(tintLayer, 0, 0)
+}
+
 export function exploreScene(game, params = {}) {
   const { W, H, input } = game
   const st = game.state
   st.picked ||= {}
   st.bag ||= {}
+  st.flags ||= {}
   const map = loadMap(MAPS[st.map])
   const zoom = ZOOM[map.kind] ?? 0.5
   const dialog = createDialog(game)
@@ -114,7 +126,138 @@ export function exploreScene(game, params = {}) {
   const roofAlpha = new Map() // roof group → how solid it is right now
   const facing = new Map(map.npcs.map((p) => [p.id, !!p.flip]))
 
-  if (params.intro) dialog.show(INTRO)
+  // ---- Story scenes ----------------------------------------------------------
+  const actors = createActors(map)
+  let heroPath = [] // steps a scene is walking the hero along
+  const queuedSteps = [] // directions tapped while still moving (up to two)
+  let particles = [] // drops of water
+  let bursts = [] // water crashing down on someone: { x, y, t }
+  const world = {
+    dialog,
+    walk(id, [x, y], speed) {
+      if (id === 'hero') {
+        heroPath = findPath(map, { x: hero.x, y: hero.y }, { x, y })
+        return () => !heroPath.length && moveT >= 1
+      }
+      actors.walkTo(id, x, y, speed)
+      return () => !actors.busy(id)
+    },
+    fadeTo(dir) {
+      if (dir === 'out') {
+        fade = { t: fade.t, dir: 1, then: null }
+        return () => fade.t >= 1
+      }
+      fade = { t: 1, dir: -1, then: null }
+      return () => fade.t <= 0
+    },
+    splash(ids) {
+      for (const id of ids) {
+        const a = actors.get(id)
+        if (!a) continue
+        a.wet = 8
+        bursts.push({ x: a.x * TILE, y: a.y * TILE, t: 0 })
+        for (let i = 0; i < 40; i++) {
+          const ang = Math.random() * Math.PI * 2
+          const sp = 40 + Math.random() * 110
+          particles.push({
+            x: a.x * TILE + 16,
+            y: a.y * TILE + 4,
+            vx: Math.cos(ang) * sp,
+            vy: Math.sin(ang) * sp - 90,
+            life: 0.6 + Math.random() * 0.5,
+            delay: 0.22, // the drops fly once the water lands
+          })
+        }
+      }
+      splashFlash = 1
+      let t = 0
+      return (dt) => (t += dt) > 1.1
+    },
+    spawn(id, step) {
+      // 'hero' means a free tile next to the hero (behind, if there is room)
+      const at = step.at === 'hero' ? besideHero() : step.at
+      actors.spawn(id, step.sprite, at[0], at[1], { follow: step.follow })
+    },
+    remove: (id) => actors.remove(id),
+    place(id, [x, y], flip) {
+      if (id === 'hero') {
+        hero.x = hero.from.x = st.x = x
+        hero.y = hero.from.y = st.y = y
+        moveT = 1
+        if (flip !== undefined) hero.flip = flip
+        return
+      }
+      const a = actors.get(id)
+      if (!a) return
+      a.x = a.from.x = x
+      a.y = a.from.y = y
+      a.moveT = 1
+      a.path = []
+      if (flip !== undefined) a.flip = flip
+    },
+    face(id, left) {
+      if (id === 'hero') hero.flip = left
+      else if (actors.get(id)) actors.get(id).flip = left
+    },
+    setFallen(id, on) {
+      if (actors.get(id)) actors.get(id).fallen = on
+    },
+    setFollow(id, on) {
+      if (actors.get(id)) actors.get(id).follow = on
+    },
+    setTint: (t) => (st.tint = t),
+    setFlag: (f) => (st.flags[f] = true),
+    join(id) {
+      if (st.party.some((p) => p.id === id)) return
+      st.party.push({ id, hp: PARTY[id].maxHp, mp: PARTY[id].maxMp })
+    },
+    toast: (msg) => say(msg, 3.5),
+    caption: (title, sub) => (caption = { title, sub, t: 0 }),
+    save: () => saveGame(st),
+    // Scenes travel while the screen is already black, so no second fade
+    travel(mapId, entrance) {
+      const dest = MAPS[mapId]
+      const at = dest.entrances?.find((e) => e.id === entrance) || dest.spawn
+      st.map = mapId
+      st.x = at.x
+      st.y = at.y
+      saveGame(st)
+      game.scenes.set(exploreScene, {})
+    },
+  }
+  function besideHero() {
+    const back = hero.flip ? 1 : -1 // the side the hero has their back to
+    for (const [dx, dy] of [
+      [back, 0],
+      [0, 1],
+      [0, -1],
+      [-back, 0],
+    ]) {
+      const x = hero.x + dx
+      const y = hero.y + dy
+      if (!map.solid(x, y)) return [x, y]
+    }
+    return [hero.x, hero.y]
+  }
+  const script = createScript(world)
+  let splashFlash = 0
+
+  function runScene(scene) {
+    script.start(scene.steps, () => {
+      if (!scene.repeat) st.flags[scene.id] = true
+    })
+  }
+  function sceneFor(on, x, y) {
+    return STORY.find(
+      (s) =>
+        s.map === map.id &&
+        s.on === on &&
+        (!s.area || inRect(x, y, s.area)) &&
+        (!s.when || s.when(st.flags)),
+    )
+  }
+  const opening = sceneFor('enter')
+  if (opening) runScene(opening)
 
   function say(msg, t = 2.5) {
     toast = { text: msg, t }
@@ -193,6 +336,7 @@ export function exploreScene(game, params = {}) {
     hero.x = nx
     hero.y = ny
     moveT = 0
+    actors.heroStepped(hero.from)
     return true
   }
 
@@ -246,6 +390,8 @@ export function exploreScene(game, params = {}) {
     st.x = hero.x
     st.y = hero.y
     checkAreas()
+    const scene = sceneFor('area', hero.x, hero.y)
+    if (scene) return runScene(scene)
     stepsSinceBattle++
     for (const p of map.pickups) {
       if (!st.picked[p.id] && p.x === hero.x && p.y === hero.y) pickUp(p)
@@ -425,6 +571,21 @@ export function exploreScene(game, params = {}) {
         roofAlpha.set(g, now + Math.sign(want - now) * change)
       }
       if (toast && (toast.t -= dt) <= 0) toast = null
+      actors.update(dt)
+      splashFlash = Math.max(0, splashFlash - dt * 3)
+      for (const b of bursts) b.t += dt
+      bursts = bursts.filter((b) => b.t < 0.8)
+      for (const p of particles) {
+        if (p.delay > 0) {
+          p.delay -= dt
+          continue
+        }
+        p.x += p.vx * dt
+        p.y += p.vy * dt
+        p.vy += 420 * dt
+        p.life -= dt
+      }
+      particles = particles.filter((p) => p.life > 0)
       if (fade.dir) {
         fade.t += fade.dir * dt * 2.5
         if (fade.dir > 0 && fade.t >= 1) {
@@ -446,26 +607,66 @@ export function exploreScene(game, params = {}) {
         }
         return
       }
+      // While a scene plays, it is in charge: no walking, no menu
+      if (script.running) {
+        if (dialog.active) dialog.update(dt)
+        if (moveT < 1) {
+          moveT = Math.min(1, moveT + dt * SPEED)
+          if (moveT >= 1) {
+            st.x = hero.x
+            st.y = hero.y
+          }
+        } else if (heroPath.length) {
+          const next = heroPath.shift()
+          if (next.x !== hero.x) hero.flip = next.x < hero.x
+          hero.from = { x: hero.x, y: hero.y }
+          hero.x = next.x
+          hero.y = next.y
+          moveT = 0
+        }
+        script.update(dt)
+        return
+      }
       if (dialog.active) return dialog.update(dt)
       if (menu) return updateMenu(dt)
       if (bag) return updateBag(dt)
       if (fade.dir > 0) return
 
+      const tapped = () =>
+        input.pressed('ArrowLeft', 'a')
+          ? [-1, 0]
+          : input.pressed('ArrowRight', 'd')
+            ? [1, 0]
+            : input.pressed('ArrowUp', 'w')
+              ? [0, -1]
+              : input.pressed('ArrowDown', 's')
+                ? [0, 1]
+                : null
       if (moveT < 1) {
+        // Taps made mid-step are remembered and taken next
+        const t = tapped()
+        if (t && queuedSteps.length < 2) queuedSteps.push(t)
         moveT = Math.min(1, moveT + dt * SPEED)
-        if (moveT >= 1) arrived()
-        return
+        if (moveT < 1) return
+        arrived()
+        // Carry straight on into the next step, unless arriving started something
+        if (incoming || dialog.active || script.running || fade.dir || menu)
+          return
       }
       if (input.cancel()) {
         menu = { sel: 0 }
         return
       }
       // Held keys keep walking; a quick tap still takes one step
-      const key = (...k) => input.down(...k) || input.pressed(...k)
+      const key = (...k) => input.down(...k)
+      const fresh = tapped()
+      if (fresh) queuedSteps.push(fresh)
+      const tap = queuedSteps.shift()
       if (key('ArrowLeft', 'a')) step(-1, 0)
       else if (key('ArrowRight', 'd')) step(1, 0)
       else if (key('ArrowUp', 'w')) step(0, -1)
       else if (key('ArrowDown', 's')) step(0, 1)
+      else if (tap) step(tap[0], tap[1])
     },
 
     draw(ctx) {
@@ -516,21 +717,87 @@ export function exploreScene(game, params = {}) {
         flip: facing.get(p.id),
         bob: 0,
       }))
-      figures.push({ sprite: hero.sprite, x: px, y: py, flip: hero.flip, bob })
-      figures.sort((a, b) => a.y - b.y)
+      figures.push(...actors.figures())
+      figures.push({
+        sprite: hero.sprite,
+        x: px,
+        y: py,
+        flip: hero.flip,
+        bob,
+        hero: true,
+      })
+      // Back to front; the hero goes in front of anyone on the same row
+      figures.sort((a, b) => a.y - b.y || (a.hero ? 1 : 0) - (b.hero ? 1 : 0))
       for (const f of figures) {
         const x = f.x - cam.x
         const y = f.y - cam.y
         if (x < -TILE || y < -TILE || x > VW || y > VH) continue
         ctx.fillStyle = 'rgba(0,0,0,0.3)'
         ctx.beginPath()
-        ctx.ellipse(x + 16, y + 29, 9, 3, 0, 0, Math.PI * 2)
+        ctx.ellipse(x + 16, y + 29, f.fallen ? 14 : 9, 3, 0, 0, Math.PI * 2)
         ctx.fill()
-        game.sprites.draw(ctx, f.sprite, x, y - f.bob, { flip: f.flip })
+        if (f.fallen) {
+          // Lying in the road
+          ctx.save()
+          ctx.translate(x + 16, y + 24)
+          ctx.rotate(f.flip ? Math.PI / 2 : -Math.PI / 2)
+          game.sprites.draw(ctx, f.sprite, -16, -24, { flip: f.flip })
+          ctx.restore()
+        } else {
+          game.sprites.draw(ctx, f.sprite, x, y - f.bob, { flip: f.flip })
+        }
+        if (f.wet > 0) {
+          // Dripping wet
+          ctx.fillStyle = 'rgba(120,180,230,0.9)'
+          for (let i = 0; i < 4; i++) {
+            const dx = 8 + ((i * 7) % 18)
+            const dy = (time * 40 + i * 9) % 26
+            ctx.fillRect(x + dx, y + 2 + dy, 2, 3)
+          }
+          ctx.fillStyle = 'rgba(70,130,200,0.18)'
+          ctx.fillRect(x + 6, y + 2, 20, 28)
+        }
+      }
+
+      // Water from nowhere: a column crashes down, then splashes out
+      for (const b of bursts) {
+        const x = b.x - cam.x
+        const y = b.y - cam.y
+        if (b.t < 0.22) {
+          const fall = b.t / 0.22
+          ctx.fillStyle = 'rgba(140,195,240,0.75)'
+          ctx.fillRect(x + 6, y - 70 + fall * 70, 20, 30)
+          ctx.fillStyle = 'rgba(220,240,255,0.8)'
+          ctx.fillRect(x + 10, y - 70 + fall * 70, 4, 30)
+        } else {
+          const k = (b.t - 0.22) / 0.58
+          ctx.strokeStyle = `rgba(170,215,250,${1 - k})`
+          ctx.lineWidth = 3
+          ctx.beginPath()
+          ctx.ellipse(x + 16, y + 28, 10 + k * 26, 3 + k * 8, 0, 0, Math.PI * 2)
+          ctx.stroke()
+        }
+      }
+      for (const p of particles) {
+        if (p.delay > 0) continue
+        ctx.fillStyle = `rgba(160,210,245,${Math.min(1, p.life * 2)})`
+        ctx.fillRect(p.x - cam.x, p.y - cam.y, 4, 4)
       }
 
       drawRoofs(ctx, game.tiles, map, cam, VW, VH, (g) => roofAlpha.get(g) ?? 1)
       ctx.restore()
+
+      // Night and evening: darken everything except a pool of light round the
+      // party, as if from a lantern
+      if (st.tint) {
+        const heroX = (px - cam.x + 16) * zoom
+        const heroY = (py - cam.y + 16) * zoom
+        drawTint(ctx, st.tint, heroX, heroY)
+      }
+      if (splashFlash > 0) {
+        ctx.fillStyle = `rgba(180,220,255,${splashFlash * 0.35})`
+        ctx.fillRect(0, 0, W, H)
+      }
 
       // ---- On-screen information, at full size ------------------------
       ctx.fillStyle = 'rgba(10, 7, 4, 0.55)'

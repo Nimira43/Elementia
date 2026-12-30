@@ -1,8 +1,6 @@
 # Elementia map editor guide
 
-## by Nick Rabone
-
-29 December 2026
+30 December 2026
 
 How to build towns and maps for Elementia in the map editor, and how to check one works before you play it.
 
@@ -56,6 +54,8 @@ Every house is walls, a floor, at least one door and a roof. Port Halcyon’s ho
 6. **Rooms inside:** split a floor with a line of house wall and put a door in it. Give each room its own roof patch if it should lift on its own.
 
 **You only ever paint House wall, Window and Door.** The game works out how each one looks: a wall with the street below it shows its timber front, and a wall with more building below it (another wall or a floor) is drawn from above as a dark wall top. So a house shows its front on the street side and a wall-top rim everywhere else, with no extra painting. A door on a side or back wall shows as a doorway seen from above.
+
+**Interiors** have their own tiles in the palette’s Interior group: stone floor, forge hearth, anvil, table, bench, barrels and bed. They count as inside a building, so the walls around them show as wall tops.
 
 Terraced houses can share a wall. Leave the shared wall without roof so the two roof patches don’t touch.
 

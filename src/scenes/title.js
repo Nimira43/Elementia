@@ -29,7 +29,7 @@ export function titleScene(game) {
       label: 'Continue',
       enabled: canContinue,
       go() {
-        game.state = { picked: {}, bag: {}, ...loadGame() }
+        game.state = { picked: {}, bag: {}, flags: {}, ...loadGame() }
         game.scenes.set(exploreScene, { toast: 'Welcome back.' })
       },
     },

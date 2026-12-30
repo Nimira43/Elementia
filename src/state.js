@@ -5,8 +5,9 @@ import { MAPS } from './data/maps.js'
 // The save holds only what changes (who is in the party, their HP and MP, where
 // they are, what has happened). Stats come from the data files, so balancing
 // changes still apply to old saves.
+// A new game starts inside Reuel's forge, after dinner (see src/data/story.js)
 export function newGame() {
-  const map = MAPS['halcyon-road']
+  const map = MAPS['reuels-forge']
   return {
     version: 1,
     map: map.id,
@@ -20,6 +21,8 @@ export function newGame() {
     cleared: {},
     picked: {}, // herbs and other pickups already taken
     bag: {}, // item id → how many
+    flags: {}, // story so far: which scenes have played
+    tint: 'evening', // night, evening or null (day); set by story scenes
   }
 }
 

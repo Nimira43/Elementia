@@ -1,0 +1,64 @@
+{
+  "id": "reuels-forge",
+  "name": "Reuel’s Forge",
+  "kind": "town",
+  "width": 24,
+  "height": 15,
+  "rows": [
+    "HHHHHwHHHHwHHHHHHwHHHwHH",
+    "HphhppppppxxppH______kkH",
+    "HpppppppppppppH________H",
+    "HpppppppppppppH__nnn___H",
+    "HppapppappppppH__xxx___H",
+    "HpppppppppppppH__nnn___H",
+    "Hppppppppppppp_________H",
+    "Hppppppppppppp_________H",
+    "HpppppppppppppH________H",
+    "HpppppppppppppH________H",
+    "HrppppppppppppH______kkH",
+    "HrpppppppppprpHr_______H",
+    "HpppppppppppppH________H",
+    "HHHHwHHHDHHHwHHHHHwHHHHH",
+    "cccccccccccccccccccccccc"
+  ],
+  "spawn": {
+    "x": 18,
+    "y": 6
+  },
+  "entrances": [
+    {
+      "id": "door",
+      "x": 8,
+      "y": 12
+    }
+  ],
+  "exits": [
+    {
+      "x": 8,
+      "y": 13,
+      "w": 1,
+      "h": 1,
+      "to": {
+        "map": "port-halcyon",
+        "at": "forge"
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "reuel",
+      "name": "Reuel",
+      "sprite": "reuel",
+      "x": 20,
+      "y": 6,
+      "lines": [
+        {
+          "speaker": "Reuel",
+          "text": "Go on, love. Kelvin knows the road, and the Port will hear my story."
+        }
+      ]
+    }
+  ],
+  "pickups": [],
+  "encounters": []
+}

@@ -5,56 +5,56 @@
   "width": 80,
   "height": 50,
   "rows": [
-    "############.................................###############.................s~~",
-    "#==========#......................########...#:::::::::::::#................ss~~",
-    "#=HwDHHHDH=#.....................##======#...#:HHwHHHHHwHH:#..............~~~~~~",
+    "############.................................###############...........ss~~~~~~~",
+    "#==========#......................########...#:::::::::::::#.........sss~~~~~~~~",
+    "#=HwDHHHDH=#.....................##======#...#:HHwHHHHHwHH:#........ss~~~~~~~~~~",
     "#=H___H__H=#.....................#==HDwH=#...#:H____H____H:####################~",
     "#=H___H_HH=#######################=HH__H=#####:w____H____w::::::::ccc~~~~~~~~~~~",
     "#=HHHHHHH::::::::::::::::==========H___H======:H____H____H:HHwHwHHccc~~~~~~~~~~~",
-    "#:::::::::HHHHHHH:HHHHHH:HHHwHHwHH=H___H=HHHwH:HwHDHHHDwHH:H_____Hccc~~~~~~~~j~~",
-    "#:HHHHHHH:H__H__H:H____H:H_______w=HHH_H=H___D:::::::ccccccH_____Hcccjjjjjjjjj~~",
-    "#:H_____H:H__H__w:w____w:w_______H===HHH=w___HHH:HHwHcHHHHcHwHDHwHccc~~~~~~~~j~~",
-    "#:w_____w:w__H__H:HHwDHH:H_______HDH=====H_____w:H__HcH__Hccccccccccc~~~~~~~~j~~",
-    "#:H_____H:H__H__w::::::::HHDwHHH___HHwHH=H__HHHH:D__HcH__HHHwHHccccc~~~~~~~~~j~~",
-    "#:HHwDwHH:HDwHwDH:HHHwHH:======w_______H=HHHH__w:H__wcH_______Hccccc~~~jjj~~~j~~",
-    "ccccccccccccccccccw____H:HHwDH=H_______w=H____HH:H__Hcw_______wccccc~~~~~j~~~~~~",
-    "ccccccccccccccccccD____H:w___H=HHHHwHH_H=w____w::H__HcH_______Hccccc~~~~~j~~~~~~",
-    "#:HwDwHHH:HHwDwHH:HHHHHH:H___H=======HDH=H____H:HHHHHcH_______Dcccc~~~~~~j~~~j~~",
+    "#:::::::::HHHHHHH:HHHHHH:HHHwHHwHH=H___H=HHHwH:HwHDHHHDwHH:H_____Hccc~~~~~~~~~~~",
+    "#:HHHHHHH:H__H__H:H____H:H_______w=HHH_H=H___D:::::::ccccccH_____Hccc~~~~~~~~~~~",
+    "#:H_____H:H__H__w:w____w:w_______H===HHH=w___HHH:HHwHcHHHHcHwHDHwHcccjjjjjjjjj~~",
+    "#:w_____w:w__H__H:HHwDHH:H_______HDH=====H_____w:H__HcH__Hcccccccccc~~~~~~~~jj~~",
+    "#:H_____H:H__H__w::::::::HHDwHHH___HHwHH=H__HHHH:D__HcH__HHHwHHccccc~~~~~~~~~~~~",
+    "#:HHwDwHH:HDwHwDH:HHHwHH:======w_______H=HHHH__w:H__wcH_______Hccccc~~~~~~~~~~~~",
+    "ccccccccccccccccccw____H:HHwDH=H_______w=H____HH:H__Hcw_______wccccc~~~~~~~~~~~~",
+    "ccccccccccccccccccD____H:w___H=HHHHwHH_H=w____w::H__HcH_______Hcccc~~~~~~~~~~~~~",
+    "#:HwDwHHH:HHwDwHH:HHHHHH:H___H=======HDH=H____H:HHHHHcH_______Dcccc~~~~~~~~~~~~~",
     "#:H_____w:H_____H::H___H:HHHHHHHHwHH:::::HHwDHH:H___HcH_______Hccccjjjjjjjjjjj~~",
-    "#:w_____H:w___HHHH:H___w:H____H____H:HHH::::::::w___Hcw_______Hcccc~~~~~~~~~~j~~",
-    "#:H__HDHH:HHHHH__w:w___D:HH___H____w:H_HHH:HHHH:D___wcH_______wcccc~~~~~~~~~~j~~",
-    "#:H__H::::::::D__H:H___H::w___H____H:w___H:H__w:H___HcH_______Hcccc~~~~~~~~~~j~~",
-    "#:w__w:HDHwHDwHHwH:HHHHHH:HwDwHHwDwH:H___H:H__D:HHHwHcHDHHHwHHHcccc~~~~j~~~~~~~~",
-    "#:H__H:H___H___H:::::H__w:cccccccccccD___H:HHHH::::::cccccccccccccc~~~~j~~~~~~~~",
-    "#:H__H:H___H___w:HHH:w__HHcmmmmmmmmmcw___H:H__HHH:HwHDHwHHHwHDHHcccc~~~j~~~~~~~~",
-    "#:HwHH:HHwHHHwHH:H_H:H___wcmcccccccccHHHHH:w____w:H_____H______wcccc~~~j~~~~~j~~",
+    "#:w_____H:w___HHHH:H___w:H____H____H:HHH::::::::w___Hcw_______Hcccc~~~~~~~~~~~~~",
+    "#:H__HDHH:HHHHH__w:w___D:HH___H____w:H_HHH:HHHH:D___wcH_______wcccc~~~~~~~~~~~~~",
+    "#:H__H::::::::D__H:H___H::w___H____H:w___H:H__w:H___HcH_______Hcccc~~~~~~~~~~~~~",
+    "#:w__w:HDHwHDwHHwH:HHHHHH:HwDwHHwDwH:H___H:H__D:HHHwHcHDHHHwHHHcccc~~~~~~~~~~~~~",
+    "#:H__H:H___H___H:::::H__w:cccccccccccD___H:HHHH::::::cccccccccccccc~~~~~~~~~~~~~",
+    "#:H__H:H___H___w:HHH:w__HHcmmmmmmmmmcw___H:H__HHH:HwHDHwHHHwHDHHccc~~~~~~~~~~~~~",
+    "#:HwHH:HHwHHHwHH:H_H:H___wcmcccccccccHHHHH:w____w:H_____H______wcccc~~~~~~~jjj~~",
     "#::::::::::::::::D_H:HH__DcmcmmmmmmmcH___H:H____H:H_____H______Hccccjjjjjjjjjj~~",
-    "#HHHHHHHHH=HHDwH=w_H::HHHHcccccmcccmcw___w:HHwDHH:w_____H______Hcccc~~~~~~~~~j~~",
-    "#___H____w=H___H=HHHH:H__HcmcmcmcmcccD___H::::::::H_____H__HHHHHHccc~~~~~~~~~j~~",
-    "#___H____H=H___H=D__H:w__DcmmmcmcmmmcH___H:HwDHHH:H_____H__H____wcc~~~~~~~~~~j~~",
-    "#DHHHHHDwH=HwHHH=w__H:H__wcccccccccccHHHHH:H____w:HHHHwHHwHH____Hcc~~~~~~~~~~j~~",
-    "#=w___H==========H__H:H__HcHHDwHHwDH:::::::w____H::::::::::H____Dcc~~~~~~~~~~~~~",
-    "#=H___H=HHHHwH=HHHHHH:HHHHcH___H___HH:HHwDHH__HHHH:HHHwHHH:w____Hcc~~~~jjj~~~~~~",
-    "#=HHDwH=w____H=w___HcccccccH___H____H:H____H__H__w:H_____H:H____Hccc~~~j~~~~~~~~",
-    "#=======H_HDHH=D___HcHHwHHcw___H____w:w____H__H__D:w_____w:HHwHHHccc~~~j~~~~~j~~",
-    "#HwHH=HwHHH====H___wcH___HcH___H____H:HHHHHHHHHH_H:H_____H::::::cccc~~~j~~~~~j~~",
-    "#___H=D___H=HHHHHwHHcH___HcHHwHHHHwHH::::::::::H_w:HHHHDHH:HHHwHHccc~~~j~~~~~j~~",
-    "##__D=HHH_w=w_H_HccccH___HccccccccccccHHDwHwDH:HHH:::::::::H____Hcccjjjjjjjjjj~~",
-    ".#__w=H_HHH=D_H_wcHHwH___HHHHwHHHwHHHcH___H__H::::HwDHHwDH:H____wccc~~~~~~~~~j~~",
-    ".#HHH=H__H==H_H_DcH_________________wcw___H__HwHH:H___H__H:w____Hccc~~~~~~~~~j~~",
-    ".#__D=HDwH=HHHHHHcD_________________DcH___H_____D:w___H__w:H____Dccc~~~~~~~~~j~~",
-    ".#__w======H____wcH_________________wcHHHHHH____H:H___H__H:H____Hccc~~~~~j~~~~~~",
-    ".#__H=HDwH=w__HHHcHHwH___HHHHwHHHwHHHcH____HHHHHH:HHHHHHHH:HHHwHHccc~~~~~j~~~~~~",
-    ".#HwH=H__H=H__D==ccccH___HccccccccccccH____H:::::::::::::::::::::ccc~~~~~j~~~~~~",
-    ".#====H__w=H__H=HHHHcw___wcTTTTTTTTTT:HH___w:HwHHHHwHH:HHHHHDHwHHHcccjjjjjjjjjj~",
-    ".#=HHHHHHH=HwHH=H__HcH___HcTT.b.=.bTT::H___H:H_______H:H_________Hccc~~~~j~~~~j~",
-    ".#=H___H========HDwHcHHwHHcTb...=...TT:w___H:H_______w:w_________wccc~~~~j~~~~j~",
-    ".#=HwDHH=HHHwHH=====ccccccc===========:H___H:H_______H:H_________Hccc~~~~~~~~~j~",
-    ".#=======H____HHHHH=HHHwH=T.....=.o.bT:HHDHH:HHwDHHwHH:HHHwHHHDHHHccc~~~~~~~~~~~",
-    ".#wDHwDH=w____H___H=H___H=TT.b..=.b.TT::::::::::::::::::::::::::::ccc~~~~~~~~~~~",
+    "#HHHHHHHHH=HHDwH=w_H::HHHHcccccmcccmcw___w:HHwDHH:w_____H______Hcccc~~~~~~~~~~~~",
+    "#___H____w=H___H=HHHH:H__HcmcmcmcmcccD___H::::::::H_____H__HHHHHHccc~~~~~~~~~~~~",
+    "#___H____H=H___H=D__H:w__DcmmmcmcmmmcH___H:HwDHHH:H_____H__H____wccc~~~~~~~~~~~~",
+    "#DHHHHHDwH=HwHHH=w__H:H__wcccccccccccHHHHH:H____w:HHHHwHHwHH____Hccc~~~~~~~~~~~~",
+    "#=w___H==========H__H:H__HcHHDwHHwDH:::::::w____H::::::::::H____Dccc~~~~~~~~~~~~",
+    "#=H___H=HHHHwH=HHHHHH:HHHHcH___H___HH:HHwDHH__HHHH:HHHwHHH:w____Hccc~~~~~~~~~~~~",
+    "#=HHDwH=w____H=w___HcccccccH___H____H:H____H__H__w:H_____H:H____Hccc~~~~~~jjjj~~",
+    "#=======H_HDHH=D___HcHHwHHcw___H____w:w____H__H__D:w_____w:HHwHHHcccjjjjjjjjjj~~",
+    "#HwHH=HwHHH====H___wcH___HcH___H____H:HHHHHHHHHH_H:H_____H::::::cccc~~~~~~~~~~~~",
+    "#___H=D___H=HHHHHwHHcH___HcHHwHHHHwHH::::::::::H_w:HHHHDHH:HHHwHHccc~~~~~~~~~~~~",
+    "##__D=HHH_w=w_H_HccccH___HccccccccccccHHDwHwDH:HHH:::::::::H____Hccc~~~~~~~~~~~~",
+    ".#__w=H_HHH=D_H_wcHHwH___HHHHwHHHwHHHcH___H__H::::HwDHHwDH:H____wccc~~~~~~~~~~~~",
+    ".#HHH=H__H==H_H_DcH_________________wcw___H__HwHH:H___H__H:w____Hcccc~~~~~~~~~~~",
+    ".#__D=HDwH=HHHHHHcD_________________DcH___H_____D:w___H__w:H____Dcccc~~~~~~~~~~~",
+    ".#__w======H____wcH_________________wcHHHHHH____H:H___H__H:H____Hcccc~~~~~~~~~~~",
+    ".#__H=HDwH=w__HHHcHHwH___HHHHwHHHwHHHcH____HHHHHH:HHHHHHHH:HHHwHHcccc~~~~~~~~~~~",
+    ".#HwH=H__H=H__D==ccccH___HccccccccccccH____H:::::::::::::::::::::ccccjjjjjjjjjj~",
+    ".#====H__w=H__H=HHHHcw___wcTTTTTTTTTT:HH___w:HwHHHHwHH:HHHHHDHwHHHccc~~~~~~~jjj~",
+    ".#=HHHHHHH=HwHH=H__HcH___HcTT.b.=.bTT::H___H:H_______H:H_________Hccc~~~~~~~~~~~",
+    ".#=H___H========HDwHcHHwHHc.b...=....#:w___H:H_______w:w_________wccc~~~~~~~~~~~",
+    ".#=HwDHH=HHHwHH=====ccccccc===========:H___H:H_______H:H_________Hccc~~~~~~~~~~~",
+    ".#=======H____HHHHH=HHHwH=T.....=.o.b#:HHDHH:HHwDHHwHH:HHHwHHHDHHHccc~~~~~~~~~~~",
+    ".#wDHwDH=w____H___H=H___H=TT.b..=.b.T#::::::::::::::::::::::::::::ccc~~~~~~~~~~~",
     ".#__H__H=HHDwHHHDwH=HwDHH=#####################################################~",
-    ".#__H__H==================#...........................................ssss~~~~~~",
-    ".##########################............................................ssss~~~~~"
+    ".#__H__H==================#..............................................ss~~~~~",
+    ".##########################............................................sss~~~~~~"
   ],
   "roofRows": [
     "                                                                                ",
@@ -117,6 +117,11 @@
       "id": "gate",
       "x": 1,
       "y": 12
+    },
+    {
+      "id": "forge",
+      "x": 63,
+      "y": 14
     }
   ],
   "exits": [
@@ -129,73 +134,26 @@
         "map": "halcyon-road",
         "town": "port-halcyon"
       }
-    }
-  ],
-  "npcs": [
+    },
     {
-      "id": "reuel",
-      "name": "Reuel",
-      "sprite": "reuel",
-      "x": 57,
+      "x": 62,
       "y": 14,
-      "lines": [
-        {
-          "speaker": "Reuel",
-          "text": "Hello"
-        }
-      ]
+      "w": 1,
+      "h": 1,
+      "to": {
+        "map": "reuels-forge",
+        "at": "door"
+      }
     },
     {
-      "id": "eleanor",
-      "name": "Eleanor",
-      "sprite": "eleanor",
-      "x": 58,
-      "y": 15,
-      "lines": [
-        {
-          "speaker": "Eleanor",
-          "text": "What's up!"
-        }
-      ]
-    },
-    {
-      "id": "kelvin",
-      "name": "Kelvin",
-      "sprite": "kelvin",
-      "x": 59,
-      "y": 16,
-      "lines": [
-        {
-          "speaker": "Kelvin",
-          "text": "Bah humbug!"
-        }
-      ]
-    },
-    {
-      "id": "tves",
-      "name": "Tves",
-      "sprite": "tves",
-      "x": 36,
-      "y": 15,
-      "lines": [
-        {
-          "speaker": "Tves",
-          "text": "Help!"
-        }
-      ]
-    },
-    {
-      "id": "bad-guy-1",
-      "name": "Bad Guy 1",
-      "sprite": "townsman",
-      "x": 33,
-      "y": 14,
-      "lines": [
-        {
-          "speaker": "Bad Guy 1",
-          "text": "Oy!"
-        }
-      ]
+      "x": 55,
+      "y": 19,
+      "w": 1,
+      "h": 1,
+      "to": {
+        "map": "reuels-forge",
+        "at": "door"
+      }
     }
   ],
   "areas": [

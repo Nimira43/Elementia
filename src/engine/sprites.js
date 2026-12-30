@@ -188,6 +188,38 @@ const SPRITES = {
       '....BBB..BBB....',
     ],
   },
+  // A rough sort from the Scrapes: stubble, dark jerkin, rolled sleeves
+  thug: {
+    palette: {
+      H: '#2c241c',
+      S: '#c99a76',
+      s: '#8a6a52',
+      e: '#1a120c',
+      C: '#3a3a32',
+      c: '#2a2a24',
+      b: '#6a4a2a',
+      L: '#4a4038',
+      B: '#1e1812',
+    },
+    rows: [
+      '................',
+      '.....HHHHHH.....',
+      '....HHHHHHHH....',
+      '....HSSSSSSH....',
+      '....SeSSSSeS....',
+      '....SsSSSSsS....',
+      '.....ssssss.....',
+      '....CCCCCCCC....',
+      '...CCCCCCCCCC...',
+      '..SSCCCCCCCCSS..',
+      '..SS.bbbbbb.SS..',
+      '.....cccccc.....',
+      '.....LL..LL.....',
+      '.....LL..LL.....',
+      '.....BB..BB.....',
+      '....BBB..BBB....',
+    ],
+  },
   bandit: {
     palette: {
       K: '#7c2424',

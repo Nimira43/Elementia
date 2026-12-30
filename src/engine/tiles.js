@@ -30,18 +30,45 @@ export const TERRAIN = {
   fence: { name: 'Fence', ch: 'f', solid: true, group: 'Town' },
   well: { name: 'Well', ch: 'o', solid: true, group: 'Town' },
   stall: { name: 'Market stall', ch: 'm', solid: true, group: 'Town' },
+  // Interior
+  stonefloor: { name: 'Stone floor', ch: 'p', group: 'Interior' },
+  hearth: { name: 'Forge hearth', ch: 'h', solid: true, group: 'Interior' },
+  anvil: { name: 'Anvil', ch: 'a', solid: true, group: 'Interior' },
+  table: { name: 'Table', ch: 'x', solid: true, group: 'Interior' },
+  bench: { name: 'Bench', ch: 'n', solid: true, group: 'Interior' },
+  barrel: { name: 'Barrels', ch: 'r', solid: true, group: 'Interior' },
+  bed: { name: 'Bed', ch: 'k', solid: true, group: 'Interior' },
   // Roofs (roof layer)
   roof: { name: 'Tiled roof', ch: 'R', layer: 'roof', group: 'Roofs' },
   thatch: { name: 'Thatched roof', ch: 't', layer: 'roof', group: 'Roofs' },
 }
 
-export const PALETTE_GROUPS = ['Ground', 'Water', 'Nature', 'Buildings', 'Town']
+export const PALETTE_GROUPS = [
+  'Ground',
+  'Water',
+  'Nature',
+  'Buildings',
+  'Town',
+  'Interior',
+]
 
 // Walls only show their timber front when they face the street. A wall,
 // window or door with more building directly below it (another wall or the
 // floor of a room) is seen from above instead, as the top of the wall.
 // These top versions are drawn automatically and never painted by hand.
-const BUILDING = new Set(['housewall', 'window', 'door', 'floor'])
+const BUILDING = new Set([
+  'housewall',
+  'window',
+  'door',
+  'floor',
+  'stonefloor',
+  'hearth',
+  'anvil',
+  'table',
+  'bench',
+  'barrel',
+  'bed',
+])
 const SEEN_FROM_ABOVE = {
   housewall: 'housewallTop',
   window: 'windowTop',
@@ -212,6 +239,85 @@ const painters = {
     for (let x = 0; x < TILE; x += 8)
       px(g, x + (r() < 0.5 ? 0 : 2), 26, '#837a6d', 6, 4)
   },
+  stonefloor(g, r) {
+    g.fillStyle = '#5d5a55'
+    g.fillRect(0, 0, TILE, TILE)
+    // Big flagstones with dark joints
+    const cols = ['#6b6862', '#64615b', '#726f68', '#5f5c56']
+    px(g, 0, 0, cols[Math.floor(r() * 4)], 15, 15)
+    px(g, 16, 0, cols[Math.floor(r() * 4)], 16, 9)
+    px(g, 16, 10, cols[Math.floor(r() * 4)], 16, 5)
+    px(g, 0, 16, cols[Math.floor(r() * 4)], 9, 16)
+    px(g, 10, 16, cols[Math.floor(r() * 4)], 22, 16)
+    for (let i = 0; i < 6; i++)
+      px(g, Math.floor(r() * 15) * 2, Math.floor(r() * 15) * 2, '#55524c')
+  },
+  hearth(g, r, frame) {
+    // The forge fire: a stone hearth with glowing coals that flicker
+    painters.stonefloor(g, r)
+    px(g, 2, 2, '#3e3b37', 28, 28)
+    px(g, 4, 4, '#7d776d', 24, 24)
+    px(g, 6, 6, '#2a1710', 20, 20)
+    const hot = frame
+      ? ['#ffb347', '#ff7a2a', '#d8401a']
+      : ['#ff9a3a', '#ffcf5a', '#c83a18']
+    for (let i = 0; i < 14; i++)
+      px(
+        g,
+        8 + Math.floor(r() * 8) * 2,
+        8 + Math.floor(r() * 8) * 2,
+        hot[i % 3],
+        2,
+        2,
+      )
+    px(g, 12, 12, frame ? '#fff0a8' : '#ffe080', 8, 6)
+  },
+  anvil(g, r) {
+    painters.stonefloor(g, r)
+    blob(g, 16, 27, 11, 3, 'rgba(0,0,0,0.35)')
+    px(g, 12, 18, '#3a2a1c', 8, 10) // the block it sits on
+    px(g, 6, 10, '#2f3338', 22, 8)
+    px(g, 2, 11, '#2f3338', 6, 4) // the horn
+    px(g, 8, 10, '#5a6068', 18, 2)
+    px(g, 10, 17, '#23272b', 14, 2)
+  },
+  table(g, r) {
+    painters.floor(g, r)
+    blob(g, 16, 28, 14, 3, 'rgba(0,0,0,0.3)')
+    px(g, 2, 6, '#5a3b22', 28, 20)
+    px(g, 4, 6, '#7a5230', 24, 18)
+    px(g, 4, 12, '#6a4628', 24, 2)
+    px(g, 4, 18, '#6a4628', 24, 2)
+    px(g, 10, 9, '#d8d0bc', 5, 4) // a bowl and a cup
+    px(g, 20, 14, '#8a6a4a', 4, 4)
+  },
+  bench(g, r) {
+    painters.floor(g, r)
+    px(g, 2, 12, '#5a3b22', 28, 10)
+    px(g, 2, 12, '#7a5230', 28, 6)
+    px(g, 4, 22, '#4a301b', 3, 6)
+    px(g, 25, 22, '#4a301b', 3, 6)
+  },
+  barrel(g, r) {
+    painters.floor(g, r)
+    for (const [cx, cy] of [
+      [10, 11],
+      [22, 20],
+    ]) {
+      blob(g, cx, cy + 9, 8, 3, 'rgba(0,0,0,0.3)')
+      blob(g, cx, cy, 8, 9, '#6f4a2a')
+      blob(g, cx, cy, 6, 7, '#8a5c34')
+      px(g, cx - 8, cy - 4, '#3b3836', 16, 2)
+      px(g, cx - 8, cy + 3, '#3b3836', 16, 2)
+    }
+  },
+  bed(g, r) {
+    painters.floor(g, r)
+    px(g, 4, 2, '#5a3b22', 24, 28)
+    px(g, 6, 4, '#e9e2d0', 20, 8) // pillow
+    px(g, 6, 12, '#6f3a3a', 20, 16) // blanket
+    px(g, 6, 12, '#844848', 20, 3)
+  },
   housewallTop(g, r) {
     // The top of a timber wall: dark beams with a lighter capping
     g.fillStyle = '#5b3f27'
@@ -358,7 +464,7 @@ const painters = {
 export function buildTileset() {
   const store = {}
   for (const name of Object.keys(painters)) {
-    const frames = ['water', 'lake', 'jetty'].includes(name) ? 2 : 1
+    const frames = ['water', 'lake', 'jetty', 'hearth'].includes(name) ? 2 : 1
     store[name] = []
     for (let v = 0; v < VARIANTS; v++) {
       store[name][v] = []

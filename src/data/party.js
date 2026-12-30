@@ -143,4 +143,5 @@ export const PARTY = {
   },
 }
 
-export const STARTING_PARTY = ['eleanor', 'kelvin', 'tves']
+// Tves joins in Port Halcyon, during the opening (src/data/story.js)
+export const STARTING_PARTY = ['eleanor', 'kelvin']
