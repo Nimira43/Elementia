@@ -1,4 +1,5 @@
 import { TERRAIN, CHAR_TO_TILE, displayTile } from './tiles.js'
+import { propCovers } from './props.js'
 
 // Maps are stored as JSON: rows of text, one character per tile (see the ch
 // codes in tiles.js; a map may also carry its own legend). An optional second
@@ -31,10 +32,26 @@ export function loadMap(json) {
     : { group: null, count: 0 }
 
   const people = json.npcs || []
+  const props = json.props || []
+  const propAt = (x, y) => props.find((p) => propCovers(p, x, y))
   const personAt = (x, y) => people.find((p) => p.x === x && p.y === y)
+
+  // Regions of a world map (for captions and, later, how dangerous it is):
+  // a coarse grid, one letter per regionCell × regionCell block of tiles
+  const regions = json.regions || []
+  const regionCell = json.regionCell || 8
+  const regionAt = (x, y) => {
+    const ch =
+      json.regionRows?.[Math.floor(y / regionCell)]?.[
+        Math.floor(x / regionCell)
+      ]
+    return ch && ch !== '.' ? regions[ch.charCodeAt(0) - 97] || null : null
+  }
 
   return {
     id: json.id,
+    regions,
+    regionAt,
     name: json.name,
     kind: json.kind || 'world', // 'world' (half zoom) or 'town' (full size)
     width,
@@ -63,11 +80,16 @@ export function loadMap(json) {
       return best
     },
     npcs: people,
+    props,
+    propAt,
     personAt,
     inside,
     at,
     solid: (x, y) =>
-      !inside(x, y) || TERRAIN[at(x, y)]?.solid === true || !!personAt(x, y),
+      !inside(x, y) ||
+      TERRAIN[at(x, y)]?.solid === true ||
+      !!personAt(x, y) ||
+      !!propAt(x, y),
   }
 }
 

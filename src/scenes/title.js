@@ -1,16 +1,16 @@
 import { text, GOLD, DIM, INK } from '../engine/ui.js'
 import { createRepeater } from '../engine/input.js'
 import { hasSave, loadGame, saveGame } from '../engine/save.js'
-import { loadMap } from '../engine/map.js'
 import { drawMap } from '../engine/camera.js'
 import { TILE } from '../engine/tiles.js'
-import { MAPS } from '../data/maps.js'
+import { MAPS, getMap } from '../data/maps.js'
 import { newGame } from '../state.js'
 import { exploreScene } from './explore.js'
 
 export function titleScene(game) {
   const { W, H, input } = game
-  const map = loadMap(MAPS['halcyon-road'])
+  const map = getMap('aethelgard')
+  const port = map.towns.find((t) => t.id === 'port-halcyon')
   const repeat = createRepeater(input)
   const canContinue = hasSave()
   let time = 0
@@ -30,6 +30,13 @@ export function titleScene(game) {
       enabled: canContinue,
       go() {
         game.state = { picked: {}, bag: {}, flags: {}, ...loadGame() }
+        // A save from a map that no longer exists (the old west road) wakes
+        // up on the world map, outside Port Halcyon
+        if (!MAPS[game.state.map]) {
+          game.state.map = 'aethelgard'
+          game.state.x = port.exitAt.x
+          game.state.y = port.exitAt.y
+        }
         game.scenes.set(exploreScene, { toast: 'Welcome back.' })
       },
     },
@@ -63,11 +70,13 @@ export function titleScene(game) {
     },
 
     draw(ctx) {
-      // A slow drift along the west road behind the title
-      const span = map.width * TILE - W
+      // A slow drift along the coast road west of Port Halcyon
+      const span = 50 * TILE
       const cam = {
-        x: Math.round((Math.sin(time * 0.04) * 0.5 + 0.5) * span),
-        y: 4 * TILE,
+        x: Math.round(
+          (port.x - 62) * TILE + (Math.sin(time * 0.04) * 0.5 + 0.5) * span,
+        ),
+        y: (port.y - 7) * TILE,
       }
       drawMap(ctx, game.tiles, map, cam, W, H, time)
 

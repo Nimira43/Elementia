@@ -1,11 +1,10 @@
 import { TILE } from '../engine/tiles.js'
-import { loadMap } from '../engine/map.js'
 import { follow, drawMap, drawRoofs } from '../engine/camera.js'
 import { ICON_TILES } from '../engine/icons.js'
 import { createRepeater as createKeyRepeater } from '../engine/input.js'
 import { createDialog, text, panel, bar, GOLD, DIM } from '../engine/ui.js'
 import { saveGame } from '../engine/save.js'
-import { MAPS } from '../data/maps.js'
+import { MAPS, getMap } from '../data/maps.js'
 import { PARTY } from '../data/party.js'
 import {
   partyMembers,
@@ -22,6 +21,7 @@ import { createScript } from '../engine/script.js'
 import { createActors, findPath } from '../engine/actors.js'
 import { battleScene } from './battle.js'
 import { titleScene } from './title.js'
+import { drawWorldMap, DANGER } from './worldmap.js'
 
 const SPEED = 6.5 // tiles per second
 // The world map is drawn at half size so you can see more of it; towns are
@@ -97,7 +97,7 @@ export function exploreScene(game, params = {}) {
   st.picked ||= {}
   st.bag ||= {}
   st.flags ||= {}
-  const map = loadMap(MAPS[st.map])
+  const map = getMap(st.map)
   const zoom = ZOOM[map.kind] ?? 0.5
   const dialog = createDialog(game)
   const repeat = createKeyRepeater(input)
@@ -123,6 +123,11 @@ export function exploreScene(game, params = {}) {
   let district = map.areaAt(st.x, st.y, 'district')
   let place = map.areaAt(st.x, st.y, 'place')
   let caption = null // { title, sub, t }
+  // The region of the world map the party is in, and the map screen (M)
+  let region = map.regionAt(st.x, st.y)
+  let atlas = false
+  if (region && !params.intro)
+    caption = { title: region.name, sub: DANGER[region.danger], t: 0 }
   const roofAlpha = new Map() // roof group → how solid it is right now
   const facing = new Map(map.npcs.map((p) => [p.id, !!p.flip]))
 
@@ -384,6 +389,15 @@ export function exploreScene(game, params = {}) {
       caption = { title: d.name, t: 0 }
     district = d
     place = p
+    const rg = map.regionAt(hero.x, hero.y)
+    if (rg && rg.name !== region?.name)
+      caption = { title: rg.name, sub: DANGER[rg.danger], t: 0 }
+    region = rg
+  }
+
+  function openAtlas() {
+    if (map.kind !== 'world') return say('The map is for the open road.')
+    atlas = true
   }
 
   function arrived() {
@@ -421,6 +435,13 @@ export function exploreScene(game, params = {}) {
       go() {
         menu = null
         bag = { sel: 0, who: null, note: '' }
+      },
+    },
+    {
+      label: 'Map',
+      go() {
+        menu = null
+        openAtlas()
       },
     },
     {
@@ -630,6 +651,11 @@ export function exploreScene(game, params = {}) {
       if (dialog.active) return dialog.update(dt)
       if (menu) return updateMenu(dt)
       if (bag) return updateBag(dt)
+      if (atlas) {
+        if (input.pressed('m', 'M') || input.cancel() || input.confirm())
+          atlas = false
+        return
+      }
       if (fade.dir > 0) return
 
       const tapped = () =>
@@ -655,6 +681,10 @@ export function exploreScene(game, params = {}) {
       }
       if (input.cancel()) {
         menu = { sel: 0 }
+        return
+      }
+      if (input.pressed('m', 'M')) {
+        openAtlas()
         return
       }
       // Held keys keep walking; a quick tap still takes one step
@@ -697,6 +727,10 @@ export function exploreScene(game, params = {}) {
           t.x * TILE - cam.x,
           t.y * TILE - cam.y,
         )
+      }
+
+      for (const p of map.props) {
+        game.props.draw(ctx, p, p.x * TILE - cam.x, p.y * TILE - cam.y, time)
       }
 
       for (const [i, p] of map.pickups.entries()) {
@@ -860,6 +894,7 @@ export function exploreScene(game, params = {}) {
       }
 
       if (bag) drawBag(ctx)
+      if (atlas) drawWorldMap(ctx, game, map, hero, time)
       dialog.draw(ctx)
       if (incoming) drawIncoming(ctx)
 

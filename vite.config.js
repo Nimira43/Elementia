@@ -64,6 +64,7 @@ export default defineConfig({
   base: './',
   plugins: [mapEditorSaving()],
   build: {
+    chunkSizeWarningLimit: 1500, // the world map is about 1 MB (80 KB zipped)
     rollupOptions: {
       input: {
         game: resolve(__dirname, 'index.html'),

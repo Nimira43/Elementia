@@ -197,7 +197,7 @@ export const STORY = [
   // ---- 4. Dawn on the west road ----------------------------------------------
   {
     id: 'dawn',
-    map: 'halcyon-road',
+    map: 'aethelgard',
     on: 'enter',
     when: (f) => f['tves-chase'] && !f.dawn,
     steps: [
@@ -210,7 +210,7 @@ export const STORY = [
           ),
           K('Durnholt’s a long way. Best foot forward.'),
           N(
-            'Arrow keys to walk; walk into people to talk; Esc for the menu. Look out for healing herbs off the road.',
+            'Arrow keys to walk; walk into people to talk; Esc for the menu; M for the map of Aethelgard. Look out for healing herbs off the road.',
           ),
         ],
       },

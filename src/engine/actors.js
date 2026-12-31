@@ -23,7 +23,7 @@ export function findPath(map, from, to) {
       const nx = x + dx
       const ny = y + dy
       if (!map.inside(nx, ny) || prev.has(key(nx, ny))) continue
-      const walkable = !TERRAIN[map.at(nx, ny)]?.solid
+      const walkable = !TERRAIN[map.at(nx, ny)]?.solid && !map.propAt?.(nx, ny)
       if (!walkable && !(nx === to.x && ny === to.y)) continue
       prev.set(key(nx, ny), [x, y])
       queue.push([nx, ny])

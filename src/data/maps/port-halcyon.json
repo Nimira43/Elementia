@@ -10,11 +10,11 @@
     "#=HwDHHHDH=#.....................##======#...#:HHwHHHHHwHH:#........ss~~~~~~~~~~",
     "#=H___H__H=#.....................#==HDwH=#...#:H____H____H:####################~",
     "#=H___H_HH=#######################=HH__H=#####:w____H____w::::::::ccc~~~~~~~~~~~",
-    "#=HHHHHHH::::::::::::::::==========H___H======:H____H____H:HHwHwHHccc~~~~~~~~~~~",
+    "#=HHHHHHH::::::::::::::::==========H___H======:H____H____H:HHwHwHHFcc~~~~~~~~~~~",
     "#:::::::::HHHHHHH:HHHHHH:HHHwHHwHH=H___H=HHHwH:HwHDHHHDwHH:H_____Hccc~~~~~~~~~~~",
     "#:HHHHHHH:H__H__H:H____H:H_______w=HHH_H=H___D:::::::ccccccH_____Hccc~~~~~~~~~~~",
     "#:H_____H:H__H__w:w____w:w_______H===HHH=w___HHH:HHwHcHHHHcHwHDHwHcccjjjjjjjjj~~",
-    "#:w_____w:w__H__H:HHwDHH:H_______HDH=====H_____w:H__HcH__Hcccccccccc~~~~~~~~jj~~",
+    "#:w_____w:w__H__H:HHwDHH:H_______HDH=====H_____w:H__HcH__HccccccFNcc~~~~~~~~jP~~",
     "#:H_____H:H__H__w::::::::HHDwHHH___HHwHH=H__HHHH:D__HcH__HHHwHHccccc~~~~~~~~~~~~",
     "#:HHwDwHH:HDwHwDH:HHHwHH:======w_______H=HHHH__w:H__wcH_______Hccccc~~~~~~~~~~~~",
     "ccccccccccccccccccw____H:HHwDH=H_______w=H____HH:H__Hcw_______wccccc~~~~~~~~~~~~",
@@ -31,8 +31,8 @@
     "#::::::::::::::::D_H:HH__DcmcmmmmmmmcH___H:H____H:H_____H______Hccccjjjjjjjjjj~~",
     "#HHHHHHHHH=HHDwH=w_H::HHHHcccccmcccmcw___w:HHwDHH:w_____H______Hcccc~~~~~~~~~~~~",
     "#___H____w=H___H=HHHH:H__HcmcmcmcmcccD___H::::::::H_____H__HHHHHHccc~~~~~~~~~~~~",
-    "#___H____H=H___H=D__H:w__DcmmmcmcmmmcH___H:HwDHHH:H_____H__H____wccc~~~~~~~~~~~~",
-    "#DHHHHHDwH=HwHHH=w__H:H__wcccccccccccHHHHH:H____w:HHHHwHHwHH____Hccc~~~~~~~~~~~~",
+    "#___H____H=H___H=D__H:w__DcmmmcmcmmmcH___H:HwDHHH:H_____H__H____wcXc~~~~~~~~~~~~",
+    "#DHHHHHDwH=HwHHH=w__H:H__wcccccccccccHHHHH:H____w:HHHHwHHwHH____HccS~~~~~~~~~~~~",
     "#=w___H==========H__H:H__HcHHDwHHwDH:::::::w____H::::::::::H____Dccc~~~~~~~~~~~~",
     "#=H___H=HHHHwH=HHHHHH:HHHHcH___H___HH:HHwDHH__HHHH:HHHwHHH:w____Hccc~~~~~~~~~~~~",
     "#=HHDwH=w____H=w___HcccccccH___H____H:H____H__H__w:H_____H:H____Hccc~~~~~~jjjj~~",
@@ -41,8 +41,8 @@
     "#___H=D___H=HHHHHwHHcH___HcHHwHHHHwHH::::::::::H_w:HHHHDHH:HHHwHHccc~~~~~~~~~~~~",
     "##__D=HHH_w=w_H_HccccH___HccccccccccccHHDwHwDH:HHH:::::::::H____Hccc~~~~~~~~~~~~",
     ".#__w=H_HHH=D_H_wcHHwH___HHHHwHHHwHHHcH___H__H::::HwDHHwDH:H____wccc~~~~~~~~~~~~",
-    ".#HHH=H__H==H_H_DcH_________________wcw___H__HwHH:H___H__H:w____Hcccc~~~~~~~~~~~",
-    ".#__D=HDwH=HHHHHHcD_________________DcH___H_____D:w___H__w:H____Dcccc~~~~~~~~~~~",
+    ".#HHH=H__H==H_H_DcH_________________wcw___H__HwHH:H___H__H:w____HcXcc~~~~~~~~~~~",
+    ".#__D=HDwH=HHHHHHcD_________________DcH___H_____D:w___H__w:H____DSccc~~~~~~~~~~~",
     ".#__w======H____wcH_________________wcHHHHHH____H:H___H__H:H____Hcccc~~~~~~~~~~~",
     ".#__H=HDwH=w__HHHcHHwH___HHHHwHHHwHHHcH____HHHHHH:HHHHHHHH:HHHwHHcccc~~~~~~~~~~~",
     ".#HwH=H__H=H__D==ccccH___HccccccccccccH____H:::::::::::::::::::::ccccjjjjjjjjjj~",
@@ -50,7 +50,7 @@
     ".#=HHHHHHH=HwHH=H__HcH___HcTT.b.=.bTT::H___H:H_______H:H_________Hccc~~~~~~~~~~~",
     ".#=H___H========HDwHcHHwHHc.b...=....#:w___H:H_______w:w_________wccc~~~~~~~~~~~",
     ".#=HwDHH=HHHwHH=====ccccccc===========:H___H:H_______H:H_________Hccc~~~~~~~~~~~",
-    ".#=======H____HHHHH=HHHwH=T.....=.o.b#:HHDHH:HHwDHHwHH:HHHwHHHDHHHccc~~~~~~~~~~~",
+    ".#=======H____HHHHH=HHHwH=T.....=.o.b#:HHDHH:HHwDHHwHH:HHHwHHHDHHHXcc~~~~~~~~~~~",
     ".#wDHwDH=w____H___H=H___H=TT.b..=.b.T#::::::::::::::::::::::::::::ccc~~~~~~~~~~~",
     ".#__H__H=HHDwHHHDwH=HwDHH=#####################################################~",
     ".#__H__H==================#..............................................ss~~~~~",
@@ -131,7 +131,7 @@
       "w": 1,
       "h": 2,
       "to": {
-        "map": "halcyon-road",
+        "map": "aethelgard",
         "town": "port-halcyon"
       }
     },
@@ -332,5 +332,43 @@
       "y": 43
     }
   ],
-  "encounters": []
+  "encounters": [],
+  "props": [
+    {
+      "kind": "cog",
+      "x": 70,
+      "y": 12,
+      "flip": false
+    },
+    {
+      "kind": "cog",
+      "x": 70,
+      "y": 32,
+      "flip": false
+    },
+    {
+      "kind": "fishingboat",
+      "x": 71,
+      "y": 5,
+      "flip": false
+    },
+    {
+      "kind": "fishingboat",
+      "x": 71,
+      "y": 10,
+      "flip": true
+    },
+    {
+      "kind": "rowboat",
+      "x": 70,
+      "y": 16,
+      "flip": true
+    },
+    {
+      "kind": "crane",
+      "x": 76,
+      "y": 22,
+      "flip": false
+    }
+  ]
 }

@@ -4,6 +4,7 @@ import { startLoop } from './engine/loop.js'
 import { buildTileset } from './engine/tiles.js'
 import { buildSprites } from './engine/sprites.js'
 import { buildIcons } from './engine/icons.js'
+import { buildProps } from './engine/props.js'
 import { titleScene } from './scenes/title.js'
 
 // The game is laid out on a 640 × 360 grid and scaled to fill the window.
@@ -24,6 +25,7 @@ const game = {
   tiles: buildTileset(),
   sprites: buildSprites(),
   icons: buildIcons(),
+  props: buildProps(),
   state: null,
   // ?auto in the address bar lets the party fight by itself (handy for testing)
   autoBattle: new URLSearchParams(location.search).has('auto'),

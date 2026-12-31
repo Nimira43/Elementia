@@ -10,12 +10,14 @@ import {
 } from '../engine/tiles.js'
 import { buildSprites, PEOPLE_SPRITES } from '../engine/sprites.js'
 import { buildIcons, ICON_TILES } from '../engine/icons.js'
+import { buildProps, PROPS, propCovers } from '../engine/props.js'
 import { MAPS as BUNDLED_MAPS } from '../data/maps.js'
 
 const $ = (id) => document.getElementById(id)
 const tiles = buildTileset()
 const sprites = buildSprites()
 const icons = buildIcons()
+const props = buildProps()
 const canvas = $('map')
 const ctx = canvas.getContext('2d')
 const CAN_SAVE = import.meta.env.DEV // the dev server can write files
@@ -79,6 +81,7 @@ function fromJson(json) {
     pickups,
     towns,
     areas,
+    props: propList,
     ...extra
   } = json
   return {
@@ -96,6 +99,7 @@ function fromJson(json) {
     pickups: clone(pickups || []),
     towns: clone(towns || []),
     areas: clone(areas || []),
+    props: clone(propList || []),
     extra: clone(extra), // anything else (encounters, random battles…) is kept as it was
   }
 }
@@ -121,6 +125,7 @@ function toJson(d) {
   if (d.towns.length) json.towns = d.towns
   if (d.npcs.length) json.npcs = d.npcs
   if (d.areas.length) json.areas = d.areas
+  if (d.props.length) json.props = d.props
   json.pickups = d.pickups
   return { ...json, ...d.extra }
 }
@@ -141,12 +146,33 @@ function blankDoc({ id, name, kind, width, height, fill }) {
     pickups: [],
     towns: [],
     areas: [],
+    props: [],
     extra: { encounters: [] },
   }
 }
 
+// Undo snapshots keep the two tile layers as rows of characters (as in the
+// map file), so even the huge world map only costs a couple of MB a step
 function snapshot() {
-  return clone(doc)
+  const { ground, roof, ...rest } = doc
+  return {
+    ...clone(rest),
+    groundRows: ground.map((r) => r.map((n) => TERRAIN[n]?.ch ?? '.').join('')),
+    roofRows: roof.map((r) => r.map((n) => (n ? TERRAIN[n].ch : ' ')).join('')),
+  }
+}
+function restore(snap) {
+  const { groundRows, roofRows, ...rest } = snap
+  overviewDirty = true
+  return {
+    ...rest,
+    ground: groundRows.map((r) =>
+      [...r].map((c) => CHAR_TO_NAME[c] || 'grass'),
+    ),
+    roof: roofRows.map((r) =>
+      [...r].map((c) => (c === ' ' ? null : CHAR_TO_NAME[c] || null)),
+    ),
+  }
 }
 function pushUndo() {
   undoStack.push(snapshot())
@@ -157,13 +183,13 @@ function pushUndo() {
 function undo() {
   if (!undoStack.length) return
   redoStack.push(snapshot())
-  doc = undoStack.pop()
+  doc = restore(undoStack.pop())
   afterHistory()
 }
 function redo() {
   if (!redoStack.length) return
   undoStack.push(snapshot())
-  doc = redoStack.pop()
+  doc = restore(redoStack.pop())
   afterHistory()
 }
 function afterHistory() {
@@ -173,6 +199,7 @@ function afterHistory() {
 }
 function markDirty() {
   dirty = true
+  overviewDirty = true
   updateButtons()
   requestDraw()
 }
@@ -222,6 +249,11 @@ const MARKERS = [
     name: 'Town icon',
     hint: 'For world maps: a town you can walk into. 2 × 2 tiles.',
   },
+  ...Object.entries(PROPS).map(([kind, def]) => ({
+    id: `prop:${kind}`,
+    name: def.name,
+    hint: `${def.w} × ${def.h} tiles. ${def.floats ? 'Put it in the water beside a jetty.' : 'Put it on a jetty or the quay.'} Flip it in the panel to face the other way. You can’t walk through it.`,
+  })),
   {
     id: 'area',
     name: 'Area name',
@@ -238,6 +270,7 @@ function markerList(type) {
     herb: doc.pickups,
     town: doc.towns,
     area: doc.areas,
+    prop: doc.props,
   }[type]
 }
 
@@ -255,6 +288,8 @@ function markerAt(x, y, withAreas = false) {
   for (const m of doc.exits)
     if (within(m, m.w || 1, m.h || 1)) return { type: 'exit', ref: m }
   if (doc.spawn && within(doc.spawn)) return { type: 'spawn', ref: doc.spawn }
+  for (const m of doc.props)
+    if (propCovers(m, x, y)) return { type: 'prop', ref: m }
   if (withAreas) {
     // The smallest area under the mouse, so a building wins over its district
     const hits = doc.areas.filter((a) => within(a, a.w, a.h))
@@ -310,6 +345,10 @@ function placeMarker(type, x, y) {
   } else if (type === 'herb') {
     ref = { id: uniqueId(doc.pickups, `${doc.id}-herb`), kind: 'herb', x, y }
     doc.pickups.push(ref)
+  } else if (type.startsWith('prop:')) {
+    ref = { kind: type.slice(5), x, y, flip: false }
+    doc.props.push(ref)
+    type = 'prop'
   } else if (type === 'town') {
     ref = {
       id: uniqueId(doc.towns, 'town'),
@@ -380,6 +419,7 @@ function paintAt(x, y) {
   const g = layerGrid()
   const value = brush[layer]
   for (const [cx, cy] of brushCells(x, y)) g[cy][cx] = value
+  overviewDirty = true
   requestDraw()
 }
 
@@ -395,6 +435,7 @@ function floodFill(x, y) {
     g[cy][cx] = to
     stack.push([cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1])
   }
+  overviewDirty = true
   requestDraw()
 }
 
@@ -404,6 +445,7 @@ function fillRect(a, b) {
   const [y0, y1] = [Math.min(a.y, b.y), Math.max(a.y, b.y)]
   for (let y = y0; y <= y1; y++)
     for (let x = x0; x <= x1; x++) if (inside(x, y)) g[y][x] = brush[layer]
+  overviewDirty = true
   requestDraw()
 }
 
@@ -443,6 +485,48 @@ function roofAlpha() {
   return layer === 'roof' ? 0.9 : layer === 'markers' ? 0.55 : 0.35
 }
 
+// ---- The zoomed-out overview -----------------------------------------------
+let overviewDirty = true
+let overviewCanvas = null
+const tileColours = {}
+function tileColour(name) {
+  if (!tileColours[name]) {
+    const c = tiles.canvas(name)
+    const d = c.getContext('2d').getImageData(0, 0, TILE, TILE).data
+    let r = 0,
+      g = 0,
+      b = 0
+    for (let i = 0; i < d.length; i += 4) {
+      r += d[i]
+      g += d[i + 1]
+      b += d[i + 2]
+    }
+    const n = d.length / 4
+    tileColours[name] = [r / n, g / n, b / n]
+  }
+  return tileColours[name]
+}
+function overview() {
+  if (!overviewDirty && overviewCanvas) return overviewCanvas
+  overviewCanvas ||= document.createElement('canvas')
+  overviewCanvas.width = doc.width
+  overviewCanvas.height = doc.height
+  const g = overviewCanvas.getContext('2d')
+  const img = g.createImageData(doc.width, doc.height)
+  let i = 0
+  for (let y = 0; y < doc.height; y++)
+    for (let x = 0; x < doc.width; x++, i += 4) {
+      const [r, gg, b] = tileColour(doc.ground[y][x])
+      img.data[i] = r
+      img.data[i + 1] = gg
+      img.data[i + 2] = b
+      img.data[i + 3] = 255
+    }
+  g.putImageData(img, 0, 0)
+  overviewDirty = false
+  return overviewCanvas
+}
+
 function draw() {
   if (!doc) return
   const { w, h, dpr } = resizeCanvas()
@@ -465,24 +549,30 @@ function draw() {
     Math.floor((h - view.oy) / view.scale / TILE),
   )
 
-  for (let y = y0; y <= y1; y++)
-    for (let x = x0; x <= x1; x++)
-      tiles.draw(
-        ctx,
-        displayTile(doc.ground[y][x], doc.ground[y + 1]?.[x]),
-        x,
-        y,
-        x * TILE,
-        y * TILE,
-      )
+  // Zoomed far out (the big world map), one coloured pixel per tile is
+  // much quicker than drawing every tile and looks the same at that size
+  const far = view.scale * TILE < 6
+  if (far) ctx.drawImage(overview(), 0, 0, doc.width * TILE, doc.height * TILE)
+  else
+    for (let y = y0; y <= y1; y++)
+      for (let x = x0; x <= x1; x++)
+        tiles.draw(
+          ctx,
+          displayTile(doc.ground[y][x], doc.ground[y + 1]?.[x]),
+          x,
+          y,
+          x * TILE,
+          y * TILE,
+        )
 
-  // Markers that sit on the ground: town icons, herbs, people
+  // Markers that sit on the ground: ships and cranes, town icons, herbs, people
+  for (const p of doc.props) props.draw(ctx, p, p.x * TILE, p.y * TILE)
   for (const t of doc.towns)
     icons.draw(ctx, t.icon || 'town', t.x * TILE, t.y * TILE)
   for (const p of doc.pickups) drawHerbMarker(p.x * TILE, p.y * TILE)
   for (const p of doc.npcs) sprites.draw(ctx, p.sprite, p.x * TILE, p.y * TILE)
 
-  const ra = roofAlpha()
+  const ra = far ? 0 : roofAlpha()
   if (ra > 0) {
     ctx.globalAlpha = ra
     for (let y = y0; y <= y1; y++)
@@ -565,8 +655,9 @@ function draw() {
     const r = selected.ref
     const size = selected.type === 'town' ? ICON_TILES : 1
     const sized = ['exit', 'area'].includes(selected.type)
-    const ww = sized ? r.w || 1 : size
-    const hh = sized ? r.h || 1 : size
+    const def = selected.type === 'prop' ? PROPS[r.kind] : null
+    const ww = def ? def.w : sized ? r.w || 1 : size
+    const hh = def ? def.h : sized ? r.h || 1 : size
     ctx.strokeStyle = '#ffffff'
     ctx.lineWidth = 3 / view.scale
     ctx.strokeRect(r.x * TILE - 2, r.y * TILE - 2, ww * TILE + 4, hh * TILE + 4)
@@ -589,11 +680,15 @@ function draw() {
         ctx.strokeRect(cx * TILE + 1, cy * TILE + 1, TILE - 2, TILE - 2)
     } else if (inside(hover.x, hover.y)) {
       const s = layer === 'markers' && markerTool === 'town' ? ICON_TILES : 1
+      const def =
+        layer === 'markers' && markerTool.startsWith('prop:')
+          ? PROPS[markerTool.slice(5)]
+          : null
       ctx.strokeRect(
         hover.x * TILE + 1,
         hover.y * TILE + 1,
-        s * TILE - 2,
-        s * TILE - 2,
+        (def ? def.w : s) * TILE - 2,
+        (def ? def.h : s) * TILE - 2,
       )
     }
   }
@@ -774,7 +869,7 @@ canvas.addEventListener(
 )
 
 function zoomAt(mx, my, scale) {
-  const s = Math.max(0.1, Math.min(4, scale))
+  const s = Math.max(0.02, Math.min(4, scale))
   view.ox = mx - ((mx - view.ox) * s) / view.scale
   view.oy = my - ((my - view.oy) * s) / view.scale
   view.scale = s
@@ -789,7 +884,7 @@ function fitView() {
     (r.width - 40) / (doc.width * TILE),
     (r.height - 40) / (doc.height * TILE),
   )
-  view.scale = Math.max(0.1, s)
+  view.scale = Math.max(0.02, s)
   view.ox = Math.round((r.width - doc.width * TILE * view.scale) / 2)
   view.oy = Math.round((r.height - doc.height * TILE * view.scale) / 2)
   $('status-zoom').textContent = `${Math.round(view.scale * 100)}%`
@@ -1018,6 +1113,16 @@ function markerIcon(c, id) {
     c.scale(0.5, 0.5)
     icons.draw(c, 'town', 0, 0)
     c.restore()
+  } else if (id.startsWith('prop:')) {
+    const pic = props.canvas(id.slice(5))
+    const k = Math.min(32 / pic.width, 32 / pic.height)
+    c.drawImage(
+      pic,
+      (32 - pic.width * k) / 2,
+      (32 - pic.height * k) / 2,
+      pic.width * k,
+      pic.height * k,
+    )
   } else if (id === 'area') {
     c.strokeStyle = '#b48ee8'
     c.lineWidth = 2
@@ -1165,7 +1270,10 @@ function renderProps() {
 
   const r = selected.ref
   const type = selected.type
-  h.textContent = MARKERS.find((m) => m.id === type)?.name || type
+  h.textContent =
+    type === 'prop'
+      ? PROPS[r.kind]?.name || 'Prop'
+      : MARKERS.find((m) => m.id === type)?.name || type
   const pos = document.createElement('p')
   pos.className = 'hint'
   pos.textContent = `At ${r.x}, ${r.y}. Drag it to move it.`
@@ -1301,6 +1409,14 @@ function renderProps() {
           [
             ['town', 'Walled town'],
             ['port', 'Port'],
+            ['village', 'Village'],
+            ['castle', 'Castle (capital)'],
+            ['keep', 'Keep or fort'],
+            ['elven', 'Elven spires'],
+            ['gate', 'Mountain gate'],
+            ['darkgate', 'Dark gate'],
+            ['darktown', 'Dark city'],
+            ['spire', 'Dark spire'],
           ],
           edit((v) => (r.icon = v)),
         ),
@@ -1349,6 +1465,32 @@ function renderProps() {
     p.className = 'hint'
     p.textContent =
       'The dashed gold square on the map shows where the party comes out.'
+    el.append(p)
+  } else if (type === 'prop') {
+    el.append(
+      field(
+        'What it is',
+        selectInput(
+          r.kind,
+          Object.entries(PROPS).map(([k, d]) => [k, d.name]),
+          edit((v) => (r.kind = v)),
+        ),
+      ),
+      field(
+        'Facing',
+        selectInput(
+          r.flip ? 'left' : 'right',
+          [
+            ['right', 'Right (as drawn)'],
+            ['left', 'Left (mirrored)'],
+          ],
+          edit((v) => (r.flip = v === 'left')),
+        ),
+      ),
+    )
+    const p = document.createElement('p')
+    p.className = 'hint'
+    p.textContent = 'You can’t walk through the tiles it covers.'
     el.append(p)
   } else if (type === 'area') {
     el.append(
@@ -1418,8 +1560,8 @@ function slug(v) {
 }
 
 function resize(w, h) {
-  w = Math.max(4, Math.min(1000, w | 0))
-  h = Math.max(4, Math.min(1000, h | 0))
+  w = Math.max(4, Math.min(1200, w | 0))
+  h = Math.max(4, Math.min(1200, h | 0))
   if (w === doc.width && h === doc.height) return
   pushUndo()
   const ground = grid(w, h, 'grass')
@@ -1434,7 +1576,15 @@ function resize(w, h) {
   doc.width = w
   doc.height = h
   const keep = (m) => m.x < w && m.y < h
-  for (const k of ['entrances', 'exits', 'npcs', 'pickups', 'towns', 'areas'])
+  for (const k of [
+    'entrances',
+    'exits',
+    'npcs',
+    'pickups',
+    'towns',
+    'areas',
+    'props',
+  ])
     doc[k] = doc[k].filter(keep)
   if (doc.spawn && !keep(doc.spawn)) doc.spawn = { x: 0, y: 0 }
   renderProps()
@@ -1481,6 +1631,7 @@ function fillMapList() {
 
 function open(json) {
   doc = fromJson(json)
+  overviewDirty = true
   loadedId = doc.id
   undoStack.length = 0
   redoStack.length = 0
@@ -1592,8 +1743,8 @@ function newMapDialog() {
               id: newId,
               name: name.value.trim() || newId,
               kind: kind.value,
-              width: Math.max(4, Math.min(1000, Number(w.value) | 0)),
-              height: Math.max(4, Math.min(1000, Number(hh.value) | 0)),
+              width: Math.max(4, Math.min(1200, Number(w.value) | 0)),
+              height: Math.max(4, Math.min(1200, Number(hh.value) | 0)),
               fill: fill.value,
             }),
           ),

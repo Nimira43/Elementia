@@ -73,7 +73,7 @@ data = {
     'roofRows': [''.join(r) for r in roof],
     'spawn': {'x': 2, 'y': 12},
     'entrances': [{'id': 'gate', 'x': 2, 'y': 12}],
-    'exits': [{'x': 0, 'y': 12, 'w': 1, 'h': 2, 'to': {'map': 'halcyon-road', 'town': 'port-halcyon'}}],
+    'exits': [{'x': 0, 'y': 12, 'w': 1, 'h': 2, 'to': {'map': 'aethelgard', 'town': 'port-halcyon'}}],
     'npcs': [
         {'id': 'gate-guard', 'name': 'Gate guard', 'sprite': 'townsman', 'x': 3, 'y': 11,
          'lines': [{'speaker': 'Gate guard', 'text': 'West road’s been bad lately. Keep your eyes on the bushes.'}]},

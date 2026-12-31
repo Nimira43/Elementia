@@ -1,5 +1,4 @@
 import { TILE, TERRAIN } from '../engine/tiles.js'
-import { loadMap } from '../engine/map.js'
 import { createRepeater } from '../engine/input.js'
 import {
   createDialog,
@@ -12,7 +11,7 @@ import {
   DIM,
 } from '../engine/ui.js'
 import { saveGame, loadGame } from '../engine/save.js'
-import { MAPS } from '../data/maps.js'
+import { MAPS, getMap } from '../data/maps.js'
 import { ACTIONS } from '../data/party.js'
 import { ENEMIES } from '../data/enemies.js'
 import { partyMembers, removeItem, herbHeal, newGame } from '../state.js'
@@ -45,7 +44,7 @@ const key = (x, y) => `${x},${y}`
 export function battleScene(game, { encounter }) {
   const { W, H, input } = game
   const st = game.state
-  const map = loadMap(MAPS[st.map])
+  const map = getMap(st.map)
   const repeat = createRepeater(input)
   const auto = game.autoBattle
 
